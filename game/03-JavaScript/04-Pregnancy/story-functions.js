@@ -26,8 +26,13 @@ function pregnancyBellySize(pregnancy) {
 }
 window.pregnancyBellySize = pregnancyBellySize;
 
-// pregnancyOnly: count only the belly from pregnancies, excluding parasites and bloat —
-// for checks that ask whether the pregnancy itself shows.
+/**
+ * pregnancyOnly: count only the belly from pregnancies, excluding parasites and bloat — for checks that ask whether the pregnancy itself shows.
+ *
+ * Returns a value between 0 and 24
+ *
+ * @param {boolean} pregnancyOnly
+ */
 function playerBellySize(pregnancyOnly = false) {
 	let bellySize = V.bellySizeDebug || 0;
 	if (!V.statFreeze) {

@@ -1254,7 +1254,19 @@ function clothesIndex(slot, itemToIndex) {
 }
 window.clothesIndex = clothesIndex;
 
-function currentSkillValue(skill, disableModifiers = 0) {
+/**
+ * Returns the PC's current skill value of the specified "skill".
+ *
+ * The "modifiers" argument can be "all", "visible", or "none".
+ * - "all"- Applies all modifiers to the final result.
+ * - "visible"- Only applies the modifiers that are visible to the PC in the "Characteristics" menu.
+ * - "none"- Applies no modifiers at all.
+ *
+ * @param {string} skill Name of the skill that is being checked
+ * @param {string} modifiers What modifiers should be included in the calculations. Defaults to "all".
+ * @returns {number} The value of the PC's skill, with or without modifiers applied.
+ */
+function currentSkillValue(skill, modifiers = "all") {
 	let result = V[skill];
 	if (!result && result !== 0) {
 		/* console.log(`currentSkillValue - skill '${skill}' unknown`); */
@@ -1264,178 +1276,227 @@ function currentSkillValue(skill, disableModifiers = 0) {
 		});
 		return 0;
 	}
-	// Prevents infinite loops, any call to `currentSkillValue` in this function should be written like 'currentSkillValue("skillName", disableModifiers + 1)'
-	if (disableModifiers >= 2) return result;
+
+	// Any modifiers that rely on the PC's other skills, which may result in an infinite loop, should be called using "currentSkillValue('skill', "none")"
+	if (modifiers === "none") return result;
+
+	// Adjust the results based on the PC's condition.
 	if (
-		// prettier-ignore
 		[
-			"skulduggery", "physique", "danceskill", "swimmingskill", "athletics", "willpower", "tending", "science", "maths", "english", "history", "housekeeping"
+			"physique",
+			"willpower",
+			"skulduggery",
+			"danceskill",
+			"swimmingskill",
+			"athletics",
+			"tending",
+			"housekeeping",
+			"science",
+			"maths",
+			"english",
+			"history",
 		].includes(skill) &&
 		V.moorLuck > 0
 	) {
-		result = Math.floor(result * (1 + V.moorLuck / 100));
+		// Increase the PC's result to 1.0-1.1x, for skills that can be affected by Moor Luck.
+		result *= 1 + 0.01 * V.moorLuck;
 	}
+
+	// Decrease the PC's result for certain skills while they are pregnant. Scales based on the PC's belly size and the number of times they've given birth. No decrease if the PC has the "Gaia" trait.
 	if (["physique", "danceskill", "swimmingskill", "athletics"].includes(skill) && playerBellySize() >= 10 && playerNormalPregnancyTotal() < 20) {
-		switch (playerNormalPregnancyTotal()) {
-			case 0:
-				T.pregnancyModifier = 36;
-				break;
-			case 1:
-				T.pregnancyModifier = 48;
-				break;
-			case 2:
-				T.pregnancyModifier = 60;
-				break;
-			case 3:
-			case 4:
-			case 5:
-			case 6:
-			case 7:
-				T.pregnancyModifier = 96;
-				break;
-			default:
-				T.pregnancyModifier = 120;
-				break;
+		let birthMod;
+		if (playerNormalPregnancyTotal() >= 8) {
+			// Decrease the PC's result to 1.0-0.8x, if they have the "Broodmother" trait.
+			birthMod = 0.2;
+		} else if (playerNormalPregnancyTotal() >= 3) {
+			// Otherwise, decrease the PC's result to 1.0-0.75x, if they have the "Mother" trait.
+			birthMod = 0.25;
+		} else if (playerNormalPregnancyTotal() >= 2) {
+			// Otherwise, decrease the PC's result to 1.0-0.6x, if they have the "Second Time Mother" trait.
+			birthMod = 0.4;
+		} else if (playerNormalPregnancyTotal() >= 1) {
+			// Otherwise, decrease the PC's result to 1.0-0.5x, if they have the "First Time Mother" trait.
+			birthMod = 0.5;
+		} else {
+			// Otherwise, decrease the PC's result to 1.0-0.33x.
+			birthMod = 2 / 3;
 		}
-		result = Math.floor(result * (1 - playerBellySize() / T.pregnancyModifier));
+
+		const bellyMod = playerBellySize() / 24;
+		result *= 1 - bellyMod * birthMod;
 	}
-	switch (skill) {
-		case "skulduggery":
-			if (V.worn.hands.type.includes("sticky_fingers")) result = Math.floor(result * 1.05);
-			if (V.transformationParts.traits.sharpEyes !== "disabled") result = Math.floor(result * 1.05);
-			break;
-		case "physique":
-			if (["forest", "moor", "farm", "alex_farm"].includes(V.location)) {
-				if (V.worn.feet.type.includes("heels")) {
-					result = Math.floor(result * (1 - V.worn.feet.reveal / 5000));
-				}
-				if (V.worn.feet.type.includes("rugged")) {
-					result = Math.floor(result * (1 + currentSkillValue("feetskill", disableModifiers + 1) / 10000));
-				}
+
+	if (skill === "skulduggery") {
+		// Increase Skulduggery to 1.05x, if the PC's hand item has the "Sticky Fingers" trait.
+		if (V.worn.hands.type.includes("sticky_fingers")) {
+			result *= 1.05;
+		}
+		// Increase Skulduggery to 1.05x if the PC has the "Sharp Eyes" trait.
+		if (V.transformationParts.traits.sharpEyes !== "disabled") {
+			result *= 1.05;
+		}
+	} else if (skill === "physique") {
+		// Rugged Terrain + Footwear Check
+		if (["forest", "moor", "farm", "alex_farm"].includes(V.location)) {
+			// Decrease Physique to 1.0-0.8x, if the PC's footwear has the "Heels" trait. Scales based on heel reveal.
+			if (V.worn.feet.type.includes("heels")) {
+				result *= 1 - 0.2 * (V.worn.feet.reveal / 1000);
 			}
-			if (V.auriga_artefact === "pc") {
-				result = Math.floor(result * 1.1);
+			// Increase Physique to 1.0-1.1x, if the PC's footwear has the "Rugged" trait. Scales based on feet skill.
+			if (V.worn.feet.type.includes("rugged")) {
+				result *= 1 + 0.1 * (currentSkillValue("feetskill") / 1000);
 			}
-			break;
-		case "danceskill":
-			if (
-				V.worn.under_upper.type.includesAny("dance", "naked") &&
-				V.worn.under_lower.type.includesAny("dance", "naked") &&
-				V.worn.upper.type.includesAny("dance", "naked") &&
-				V.worn.lower.type.includesAny("dance", "naked")
-			) {
-				result = Math.floor(result * 1.05);
+		}
+		// Increase Physique to 1.1x, if the PC possesses the Auriga Artefact.
+		if (V.auriga_artefact === "pc") {
+			result *= 1.1;
+		}
+	} else if (skill === "danceskill") {
+		// Increase Dance to 1.05x, if the PC's upper and lower clothing slots are naked.
+		if (
+			V.worn.under_upper.type.includesAny("dance", "naked") &&
+			V.worn.under_lower.type.includesAny("dance", "naked") &&
+			V.worn.upper.type.includesAny("dance", "naked") &&
+			V.worn.lower.type.includesAny("dance", "naked")
+		) {
+			result *= 1.05;
+		}
+		// Decrease Dance to 0.5x, if the PC's footwear has the "Shackle" trait.
+		if (V.worn.feet.type.includes("shackle")) {
+			result *= 0.5;
+		}
+		// Decrease Dance to 0.0-0.33x, if the PC's upper or lower clothing has the "Heavy" trait. Scales based on physique.
+		if (V.worn.upper.type.includes("heavy") || V.worn.lower.type.includes("heavy")) {
+			result *= (1 / 3) * (V.physique / V.physiquesize);
+		}
+	} else if (skill === "swimmingskill") {
+		// Increase Swimming to 1.05x, if the PC's upper and lower clothing slots are naked.
+		if (
+			V.worn.under_upper.type.includesAny("swim", "naked") &&
+			V.worn.under_lower.type.includesAny("swim", "naked") &&
+			V.worn.upper.type.includesAny("swim", "naked") &&
+			V.worn.lower.type.includesAny("swim", "naked")
+		) {
+			result *= 1.05;
+		}
+		const feetMod = currentSkillValue("feetskill") / 1000;
+
+		if (V.worn.feet.type.includes("swim")) {
+			// Increase Swimming to 1.0-1.1x, if their footwear has the "Swim" trait. Scales based on feet skill.
+			result *= 1 + 0.1 * feetMod;
+		} else if (V.worn.feet.type.includes("heels")) {
+			// Decrease Swimming to 0.8-0.9x, if their footwear has the "Heels" trait. Scales based on feet skill.
+			result *= 0.8 + 0.1 * feetMod;
+		} else if (!V.worn.feet.type.includes("naked")) {
+			// Decrease Swimming to 0.9-1.0x, if their footwear doesn't have the "Naked" trait. Scales based on feet skill.
+			result *= 0.9 + 0.1 * feetMod;
+		}
+		// Decrease Swimming to 0.5x, if the PC's footwear has the "Shackle" trait.
+		if (V.worn.feet.type.includes("shackle")) {
+			result *= 0.5;
+		}
+		// Decrease Swimming to 0.0-0.33x, if the PC's upper or lower clothing has the "Heavy" trait. Scales based on physique.
+		if (V.worn.upper.type.includes("heavy") || V.worn.lower.type.includes("heavy")) {
+			result *= (1 / 3) * (V.physique / V.physiquesize);
+		}
+	} else if (skill === "athletics") {
+		// Rugged Terrain + Footwear Check
+		if (["forest", "moor", "farm", "alex_farm"].includes(V.location)) {
+			// Decrease Athletics by 1.0-0.8x if the PC's footwear has the "Heels" trait. Scales based on heel reveal.
+			if (V.worn.feet.type.includes("heels")) {
+				result *= 1 - 0.2 * (V.worn.feet.reveal / 1000);
 			}
-			if (V.worn.feet.type.includes("shackle")) {
-				result = Math.floor(result * 0.5);
+			// Increase Athletics by 1.0-1.1x if the PC's footwear has the "Rugged" trait. Scales based on feet skill.
+			if (V.worn.feet.type.includes("rugged")) {
+				result *= 1 + 0.1 * (currentSkillValue("feetskill") / 1000);
 			}
-			if (V.worn.upper.type.includes("heavy") || V.worn.lower.type.includes("heavy")) {
-				result *= V.physique / V.physiquesize / 3;
+		}
+
+		// Increase Athletics by 1.1x if the PC has the "Thrill of the Chase" trait.
+		if (V.transformationParts.traits.chase !== "disabled") result *= 1.1;
+		// Decrease Athletics by 0.1x if the PC's footwear has the "Shackle" trait.
+		if (V.worn.feet.type.includes("shackle")) result *= 0.1;
+		// Decrease Athletics by 0.0-0.66x if the PC's upper or lower clothing has the "Heavy" trait. Scales based on physique.
+		if (V.worn.upper.type.includes("heavy") || V.worn.lower.type.includes("heavy")) {
+			result *= (2 / 3) * (V.physique / V.physiquesize);
+		}
+	} else if (skill === "willpower") {
+		// Decrease Willpower to 0.9-0.8x, if the PC has 2 or more Ear Slimes. Scales based on Ear Slime growth.
+		if (numberOfEarSlime() >= 2) {
+			result *= 0.9 - 0.1 * Math.clamp((V.earSlime.growth - 50) / 100, 0, 1);
+		}
+	} else if (skill === "tending") {
+		// Increase Tending by 1.0-1.5x, if the PC has the "Dendrophile" / "Plant Lover" trait. Scales based on trauma.
+		if (V.backgroundTraits.includes("plantlover")) {
+			result *= 1 + 0.5 * (V.trauma / V.traumamax);
+		}
+	} else if (skill === "housekeeping") {
+		// Increase Housekeeping by 1.05x if the PC's upper clothing has the "Maid" trait.
+		if (V.worn.upper.type.includes("maid")) {
+			result *= 1.05;
+		}
+		// Increase Housekeeping by 1.05x if the PC's lower clothing has the "Maid" trait.
+		if (V.worn.lower.type.includes("maid")) {
+			result *= 1.05;
+		}
+		// Increase Housekeeping by 1.05x if the PC's headwear has the "Maid" trait.
+		if (V.worn.head.type.includes("maid")) {
+			result *= 1.05;
+		}
+		// Increase Housekeeping by 1.05x if the PC's handheld has the "Maid" trait.
+		if (V.worn.handheld.type.includes("maid")) {
+			result *= 1.05;
+		}
+	} else if (skill === "vaginalskill") {
+		if (V.earSlime.growth > 100) {
+			if (V.earSlime.focus === "pregnancy") {
+				// Increase Vaginal by 1.0-1.2x if the PC's Ear Slime has the "Pregnancy" focus. Scales based on Ear Slime Growth.
+				result *= 1 + 0.2 * ((V.earSlime.growth - 100) / 100);
+			} else if (V.earSlime.focus === "impregnation") {
+				// Decrease Vaginal by 1.0-0.75x if the PC's Ear Slime has the "Impregnation" focus. Scales based on Ear Slime Growth.
+				result *= 1 - 0.25 * ((V.earSlime.growth - 100) / 100);
 			}
-			break;
-		case "swimmingskill":
-			if (
-				V.worn.under_upper.type.includesAny("swim", "naked") &&
-				V.worn.under_lower.type.includesAny("swim", "naked") &&
-				V.worn.upper.type.includesAny("swim", "naked") &&
-				V.worn.lower.type.includesAny("swim", "naked")
-			) {
-				result = Math.floor(result * 1.05);
+		}
+
+		// Increase Vaginal by 1.0-1.2x if the PC is in heat. Scales based on the PC's minimum arousal.
+		if (playerHeatMinArousal()) {
+			result *= 1 + 0.2 * Math.clamp(playerHeatMinArousal() / 4000, 0, 1);
+		}
+	} else if (skill === "penileskill") {
+		if (V.earSlime.growth > 100) {
+			if (V.earSlime.focus === "impregnation") {
+				// Increase Penile by 1.0-1.2x if the PC's Ear Slime has the "Impregnation" focus. Scales based on Ear Slime Growth.
+				result *= 1 + 0.2 * ((V.earSlime.growth - 100) / 100);
+			} else if (V.earSlime.focus === "pregnancy") {
+				// Decrease Penile by 1.0-0.75x if the PC's Ear Slime has the "Pregnancy" focus. Scales based on Ear Slime Growth.
+				result *= 1 - 0.25 * ((V.earSlime.growth - 100) / 100);
 			}
-			if (V.worn.feet.type.includes("swim")) {
-				result = Math.floor(result * (1 + currentSkillValue("feetskill", disableModifiers + 1) / 10000));
-			} else if (V.worn.feet.type.includes("heels")) {
-				result = Math.floor(result * (0.8 + currentSkillValue("feetskill", disableModifiers + 1) / 10000));
-			} else if (!V.worn.feet.type.includes("naked")) {
-				result = Math.floor(result * (0.9 + currentSkillValue("feetskill", disableModifiers + 1) / 10000));
+		}
+
+		// Increase Penile by 1.0-1.2x if the PC is in rut. Scales based on the PC's minimum arousal.
+		if (playerRutMinArousal()) {
+			result *= 1 + 0.2 * Math.clamp(playerRutMinArousal() / 4000, 0, 1);
+		}
+	} else if (skill === "analskill") {
+		if (V.earSlime.growth > 100) {
+			if (!V.player.vaginaExist && V.earSlime.focus === "pregnancy") {
+				// Increase Anal by 1.0-1.2x if the PC doesn't have a vagina and their Ear Slime has the "Pregnancy" focus. Scales based on Ear Slime Growth.
+				result *= 1 + 0.2 * ((V.earSlime.growth - 100) / 100);
 			}
-			if (V.worn.feet.type.includes("shackle")) {
-				result = Math.floor(result * 0.5);
-			}
-			if (V.worn.upper.type.includes("heavy") || V.worn.lower.type.includes("heavy")) {
-				result *= V.physique / V.physiquesize / 3;
-			}
-			break;
-		case "athletics":
-			if (["forest", "moor", "farm", "alex_farm"].includes(V.location)) {
-				if (V.worn.feet.type.includes("heels")) {
-					result = Math.floor(result * (1 - V.worn.feet.reveal / 5000));
-				}
-				if (V.worn.feet.type.includes("rugged")) {
-					result = Math.floor(result * (1 + currentSkillValue("feetskill", disableModifiers + 1) / 10000));
-				}
-			}
-			if (V.transformationParts.traits.chase !== "disabled") result = Math.floor(result * 1.1);
-			if (V.worn.feet.type.includes("shackle")) result /= 10;
-			if (V.worn.upper.type.includes("heavy") || V.worn.lower.type.includes("heavy")) {
-				result *= V.physique / V.physiquesize / 1.5;
-			}
-			break;
-		case "willpower":
-			if (numberOfEarSlime() >= 2 && V.earSlime.growth > 50) {
-				result = Math.floor(result * (0.9 - Math.clamp((V.earSlime.growth - 50) / 1000, 0, 0.1)));
-			} else if (numberOfEarSlime() >= 2) {
-				result = Math.floor(result * 0.9);
-			}
-			break;
-		case "tending":
-			if (V.backgroundTraits.includes("plantlover")) {
-				result = Math.floor(result * (1 + V.trauma / (V.traumamax * 2)));
-			}
-			break;
-		case "housekeeping":
-			if (V.worn.upper.type.includes("maid")) {
-				result = Math.floor(result * 1.05);
-			}
-			if (V.worn.lower.type.includes("maid")) {
-				result = Math.floor(result * 1.05);
-			}
-			if (V.worn.head.type.includes("maid")) {
-				result = Math.floor(result * 1.05);
-			}
-			if (V.worn.handheld.type.includes("maid")) {
-				result = Math.floor(result * 1.05);
-			}
-			break;
-		case "vaginalskill":
-			if (V.earSlime.growth > 100) {
-				if (V.earSlime.focus === "pregnancy") {
-					result = Math.floor(result * (1 + (V.earSlime.growth - 100) / 500));
-				} else if (V.earSlime.focus === "impregnation") {
-					result = Math.floor(result * (1 - (V.earSlime.growth - 100) / 400));
-				}
-			}
-			if (playerHeatMinArousal()) {
-				result = Math.floor(result * (1 + Math.clamp(playerHeatMinArousal(), 0, 4000) / 20000));
-			}
-			break;
-		case "penileskill":
-			if (V.earSlime.growth > 100) {
-				if (V.earSlime.focus === "impregnation") {
-					result = Math.floor(result * (1 + (V.earSlime.growth - 100) / 500));
-				} else if (V.earSlime.focus === "pregnancy") {
-					result = Math.floor(result * (1 - (V.earSlime.growth - 100) / 400));
-				}
-			}
-			if (playerRutMinArousal()) {
-				result = Math.floor(result * (1 + Math.clamp(playerRutMinArousal(), 0, 4000) / 20000));
-			}
-			break;
-		case "analskill":
-			if (V.earSlime.growth > 100 && !V.player.vaginaExist && V.earSlime.focus === "pregnancy") {
-				result = Math.floor(result * (1 + (V.earSlime.growth - 100) / 500));
-			}
-			if (playerHeatMinArousal() && playerCanCarryAnally()) {
-				result = Math.floor(result * (1 + Math.clamp(playerHeatMinArousal(), 0, 4000) / 20000));
-			}
-			break;
-		case "seductionskill":
-			if (V.earSlime.growth > 50 && !V.earSlime.defyCooldown) {
-				result = Math.floor(result * (1 + (V.earSlime.growth - 50) / 600));
-			}
-			break;
+		}
+
+		// Increase Anal by 1.0-1.2x if the PC is in heat and can be MPregnant. Scales based on the PC's minimum arousal.
+		if (playerHeatMinArousal() && playerCanCarryAnally()) {
+			result *= 1 + 0.2 * Math.clamp(playerHeatMinArousal() / 4000, 0, 1);
+		}
+	} else if (skill === "seductionskill") {
+		// Increase Seduction by 1.0-1.25x if the PC's Ear Slime Defy isn't on cooldown. Scales based on Ear Slime Growth.
+		if (V.earSlime.growth > 50 && !V.earSlime.defyCooldown) {
+			result *= 1 + 0.25 * ((V.earSlime.growth - 50) / 150);
+		}
 	}
-	return result;
+
+	return Math.round(result);
 }
 window.currentSkillValue = currentSkillValue;
 
