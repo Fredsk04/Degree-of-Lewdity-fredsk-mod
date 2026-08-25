@@ -603,6 +603,14 @@
 			Hair Style: No sets saved (Check mirror)
 		</div>
 	<</if>>
+	<div>
+		Demeanour:
+		<<listbox "_demeanour" autoselect>>
+			<<option "Not set" undefined>>
+			<<optionsfrom setup.faceVariantOptions[$facestyle]>>
+		<</listbox>>
+		<mouse class="tooltip linkBlue">(?)<span>'Not set' will not change the current demeanour.</span></mouse>
+	</div>
 	<br>
 	<div class="wardrobe-action">
 		<<link "Add current clothes as new set">>
@@ -667,6 +675,9 @@
 			<</if>>
 			<<if _hairStyle>>
 				<<set _newOutfit.hairStyle to _hairStyle>>
+			<</if>>
+			<<if _demeanour>>
+				<<set _newOutfit.facevariant to _demeanour>>
 			<</if>>
 			<<set $outfit.push(_newOutfit)>>
 			<<updatewardrobe "outfits">>
