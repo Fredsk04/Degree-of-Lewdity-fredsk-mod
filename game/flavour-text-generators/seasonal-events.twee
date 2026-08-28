@@ -10,6 +10,7 @@
 <<widget "eventAmbient">>
 	<<cleareventpool>>
 	<<set $_weatherFlag to Weather.isSnow && Time.season === "winter" || Weather.precipitation is "snow" ? "snow" : Weather.precipitation === "rain" ? "rain" : Time.season>>
+	<<if (($location is "park" or $location is "beach") and Weather.bloodMoon)>><<set $_weatherFlag to "bloodmoon">><</if>>
 	<<switch ($_weatherFlag)>>
 		<<case "snow">>
 			<<if Time.season is "winter">>
@@ -879,9 +880,45 @@
 					<</if>>
 				<<default>>
 			<</switch>>
+		<<case "bloodmoon">>
+			<<if $location is "beach" or $location is "park">>
+				<<addinlineevent "bloodmoonTourist1">>
+					You see a trio gazing at the red moon in the distance. You catch a bit of their conversation.
+					<br><br>
+					"It's strange how they get blood moons every month here, right?"<br>
+					"It's just light pollution."<br>
+					"Or… What if it's something supernatural?"<br>
+					"Don't be absurd."
+				<</addinlineevent>>
+				<<addinlineevent "bloodmoonTourist2">>
+					You see a couple gazing at the red moon in the distance. You catch a bit of their conversation.
+					<br><br>
+					"How romantic. If I lived here, I'd come to look at this sight every time."<br>
+					"You'd probably get sick of it rather quickly."<br>
+					"Do you have any romantic bone in your body?"
+				<</addinlineevent>>
+				<<addinlineevent "bloodmoonTourist3">>
+					You see a group gazing at the red moon in the distance. You catch a bit of their conversation.
+					<br><br>
+					"Oh, what the hell is that-"<br>
+					"Wow, that's amazing!"<br>
+					"Didn't expect this place to have anything pretty to look at beyond the people."<br>
+					"Don't look at it for too long, you're so drunk that you might lose your balance tilting your neck so far up."
+				<</addinlineevent>>
+				<<addinlineevent "bloodmoonTourist4">>
+					You see a couple gazing at the red moon in the distance. You catch a bit of their conversation.
+					<br><br>
+					"Look at that. See, I told you the brochure was right!"<br>
+					"Uh. Wow."<br>
+					"I don't know why you keep insisting that I'm always wrong-"<br>
+					"Oh, shut it."
+				<</addinlineevent>>
+				<<addinlineevent "bloodmoonparkbeachdefault" 10>>
+				<</addinlineevent>>
+			<</if>>
 		<<default>>
 			<span class="red">ERROR: You have somehow managed to pass beyond the concepts of time and weather. Please inform Vrelnir unless you just used a cheat.</span>
 	<</switch>>
 	<<runeventpool>>
-	<br><br>
+	<<if $_weatherFlag isnot "bloodmoon">><br><br><</if>>
 <</widget>>

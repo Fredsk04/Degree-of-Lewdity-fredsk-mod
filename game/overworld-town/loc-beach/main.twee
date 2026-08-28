@@ -47,6 +47,9 @@ You are on the beach.
 <<elseif Weather.dayState is "night">>
 	<<if !Weather.isOvercast>>
 		It appears deserted, save for a group of students who are drinking around a fire.
+	<<elseif Weather.bloodMoon >>
+	The blood moon reflects off the water.
+	<<eventAmbient>>
 	<<else>>
 		It appears deserted.
 	<</if>>
