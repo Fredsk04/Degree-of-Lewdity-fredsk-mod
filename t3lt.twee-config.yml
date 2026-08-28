@@ -1546,6 +1546,8 @@ sugarcube-2:
       name: bboy
     bBoy:
       name: bBoy
+    beachbloodmoon:
+      name: beachbloodmoon
     beach_cave_caught:
       name: beach_cave_caught
     beach_cave_end:
