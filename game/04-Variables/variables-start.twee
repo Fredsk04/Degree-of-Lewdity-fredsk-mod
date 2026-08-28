@@ -959,6 +959,9 @@
 	<<if $facevariant is undefined>>
 		<<set $facevariant to "default">>
 	<</if>>
+	<<if $defaultMouth is undefined>>
+		<<set $defaultMouth to "smile">>
+	<</if>>
 
 	<<if $makeup is undefined>>
 		<<set $makeup = {}>>

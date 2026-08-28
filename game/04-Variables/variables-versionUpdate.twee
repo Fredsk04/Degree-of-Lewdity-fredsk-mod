@@ -7480,4 +7480,8 @@
 		<<set V.whitney to {}>>
 		<<set V.whitney.daysSinceCapture to 0>>
 	<</if>>
+
+	<<if $defaultMouth is undefined>>
+		<<set $defaultMouth to "smile">>
+	<</if>>
 <</widget>>

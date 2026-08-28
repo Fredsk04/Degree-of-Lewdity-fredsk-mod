@@ -683,6 +683,9 @@
 		<<if $outfit[$wear_outfit].facevariant>>
 			<<set $facevariant to $outfit[$wear_outfit].facevariant>>
 		<</if>>
+		<<if $outfit[$wear_outfit].defaultMouth>>
+			<<set $defaultMouth to $outfit[$wear_outfit].defaultMouth>>
+		<</if>>
 	<</if>>
 
 	<<if $worn.under_lower.type.includes("naked")>>
@@ -1184,6 +1187,15 @@
 			<<listbox $_facevariant autoselect>>
 				<<option "Not set" undefined>>
 				<<optionsfrom setup.faceVariantOptions[$facestyle]>>
+			<</listbox>>
+		</div>
+		<div>
+			Default expression:
+			<<set $_defaultMouth to "$outfit["+_args[0]+"].defaultMouth">>
+			<<listbox $_defaultMouth autoselect>>
+				<<option "Not set" undefined>>
+				<<option "Smile" "smile">>
+				<<option "Neutral" "neutral">>
 			<</listbox>>
 		</div>
 
