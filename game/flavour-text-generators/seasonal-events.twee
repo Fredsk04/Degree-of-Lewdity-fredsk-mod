@@ -10,6 +10,7 @@
 <<widget "eventAmbient">>
 	<<cleareventpool>>
 	<<set $_weatherFlag to Weather.isSnow && Time.season === "winter" || Weather.precipitation is "snow" ? "snow" : Weather.precipitation === "rain" ? "rain" : Time.season>>
+	<<if $_location isnot "beach">>
 	<<switch ($_weatherFlag)>>
 		<<case "snow">>
 			<<if Time.season is "winter">>
@@ -882,6 +883,7 @@
 		<<default>>
 			<span class="red">ERROR: You have somehow managed to pass beyond the concepts of time and weather. Please inform Vrelnir unless you just used a cheat.</span>
 	<</switch>>
+	<</if>>
 	<<if Weather.bloodMoon && ["beach","park"].includes($location)>>
 		<<addinlineevent "bloodmoonTourist1">>
 			You see a trio gazing at the red moon in the distance. You catch a bit of their conversation.
