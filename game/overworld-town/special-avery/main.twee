@@ -5031,7 +5031,8 @@ You climb up the ladder and sit down beside Avery. <<He>> shuts the door while y
 <</if>>
 
 :: Avery Helicopter Drink
-<<effects>><<wearProp "champagne">>
+<<effects>>
+<<wearProp "champagne">>
 
 You touch glasses.
 <<if $avery_helicopter.drink is "known">>
@@ -5526,6 +5527,8 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 <</if>>
 
 :: Avery Helicopter Turbulence
+<<effects>>
+
 <<if $phase is 1>> /* Hold onto Avery */
 	<<if $speech_attitude is "meek" or $speech_attitude_avery>>
 		"Oh, um, if it's all right with you..."
@@ -5560,6 +5563,8 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 <</if>>
 
 :: Avery Helicopter View
+<<effects>>
+
 <<if $phase is 1>> /* Nod */
 	You nod your head.
 	<br><br>
@@ -5617,6 +5622,8 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 <</if>>
 
 :: Avery Helicopter View Lewd
+<<effects>>
+
 <<if $phase is 1>> /* Spread legs */
 	You spread your legs.
 	<br><br>
