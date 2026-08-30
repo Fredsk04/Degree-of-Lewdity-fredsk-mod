@@ -5340,7 +5340,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 		<<link [[Keep your hands to yourself|Avery Helicopter Turbulence]]>><<set $phase to 2>><</link>><<llove>>
 	<<else>>
 		<<set $phase2 to 2>>
-		Avery manages to keep <<his>> cool, but <span class="red">a <<= $speech_attitude is "meek" ? "scream" : "cry of alarm">> escapes you</span> as your hands fly up to latch onto something stable. Avery happens to be the nearest thing. You hear <<him>> <<laughs>> quietly.<<if $avery_mansion>> <<gdom>><<npcincr Avery dom 1>><</if>>
+		Avery manages to keep <<his>> cool, but <span class="red">a <<= $speech_attitude is "meek" ? "scream" : "cry of alarm">> escapes you</span> as your hands fly up to latch onto something stable. Avery happens to be the nearest thing. You hear <<him>> <<laugh>> quietly.<<if $avery_mansion>> <<gdom>><<npcincr Avery dom 1>><</if>>
 		<br><br>
 		"It seems to be a windy day," <<he>> says, patting one of your hands. "You're free to hold onto me all you like, <<pcpetname "Avery">>."
 		<br><br>
@@ -5542,7 +5542,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 		You feel a smile on your lips<<if !$speech_attitude_avery and $speech_attitude is "bratty">> despite your words<</if>>.
 	<</if>>
 	<br><br>
-	<<His>> smile widens, and <<he>> pats one of your arms around <<his>>. "I'll keep you safe, <<pcpetname "Avery">>," <<he>> says with a <<laughs>><<if $averyromance>> and a wink<</if>>. <<glove>><<npcincr Avery love 1>>
+	<<His>> smile widens, and <<he>> pats one of your arms around <<his>>. "I'll keep you safe, <<pcpetname "Avery">>," <<he>> says with a <<laugh>><<if $averyromance>> and a wink<</if>>. <<glove>><<npcincr Avery love 1>>
 	<br><br>
 	<<link [[Next|Avery Helicopter 3]]>><<set $phase to 2>><<set $phase2 to 1>><</link>>
 	<br>
