@@ -5114,7 +5114,7 @@ You touch glasses.
 		<br>
 	<<else>>
 		<<if $averyragerevealed gte 1 and C.npc.Avery.rage gte 60>>
-			snarls. "This shit again. You do seem intent on testing just how far you can push me." <<He>> scoffs. "I'll just have to remind you of your place. Soon.<<if $avery_mansion.jobs.includes("dungeon")>> The next time I take you to the dungeon, in fact.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<lldom>><<npcincr Avery dom -2>><</if>>
+			snarls. "This shit again. You do seem intent on testing just how far you can push me." <<He>> scoffs. "I'll just have to remind you of your place. Soon.<<if $avery_mansion?.jobs.includes("dungeon")>> The next time I take you to the dungeon, in fact.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<lldom>><<npcincr Avery dom -2>><</if>>
 			<br><br>
 			<<He>> reaches up and grabs a fistful of your hair. <<He>> yanks your head back, pulling a<<if $speech_attitude is "bratty">> strangled<</if>> cry from you. <<gpain>><<pain 1>>
 			<br><br>
@@ -5123,7 +5123,7 @@ You touch glasses.
 			<<link [[Next|Avery Helicopter Rape]]>><<set $molestationstart to 1>><</link>>
 			<br>
 		<<elseif $averyragerevealed gte 1 and C.npc.Avery.rage gte 20>>
-			sneers. "This nonsense again?" <<He>> narrows <<his>> eyes. "We'll need to have a conversation about this attitude of yours sooner or later.<<if $avery_mansion.jobs.includes("dungeon")>> Perhaps the next time I take you to the dungeon.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<lldom>><<npcincr Avery dom -2>><</if>>
+			sneers. "This nonsense again?" <<He>> narrows <<his>> eyes. "We'll need to have a conversation about this attitude of yours sooner or later.<<if $avery_mansion?.jobs.includes("dungeon")>> Perhaps the next time I take you to the dungeon.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<lldom>><<npcincr Avery dom -2>><</if>>
 			<br><br>
 			<<He>> leans in, staring at you coldly.<<if $avery_fate is "ascended" or C.npc.Avery.rage gte 50>> You feel a shiver go up your spine at the sight. <<gstress>><<stress 3>><</if>>
 			<br><br>
@@ -5201,7 +5201,7 @@ You touch glasses.
 
 As the helicopter continues its route towards the $avery_helicopter.destination,
 <<if random(1,3) is 1>> /* Gossip */
-	<<if $rng gte 66 and $avery_mansion.party_guests_seen.length>> /* The following should be adjusted to have variations when the dinner parties post-tower finale are changed */
+	<<if $rng gte 66 and $avery_mansion?.party_guests_seen?.length>> /* The following should be adjusted to have variations when the dinner parties post-tower finale are changed */
 		<<set $phase2 to 1>>
 		Avery begins to talk about the guest of honour at the next party,
 		<<if $avery_mansion.jordan_intro and $avery_mansion.guest is "Jordan">>
@@ -5306,7 +5306,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 	<<else>> /* Misc */
 		<<set $phase2 to 3>>
 		<<rng 5>>
-		<<if $rng is 1 and $avery_fate is "saved" and $avery_mansion.injury_timer gte 1>>
+		<<if $rng is 1 and $avery_fate is "saved" and $avery_mansion?.injury_timer gte 1>>
 			Avery talks <<his>> experiences at the hospital. It seems that one of the nurses who was tending to <<him>> was involved in a <<= either("horribly messy love polygon","some embezzlement scheme, and was summarily fired")>>.
 		<<elseif $rng is 2 and $avery_fate>>
 			Avery complains about a colleague of <<his>> that made a rude comment about<<if $avery_fate is "saved">> what happened to<</if>> <<his>> skyscraper.
@@ -5585,7 +5585,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 		<<link [[Next|Avery Helicopter Rape]]>><<set $molestationstart to 1>><</link>>
 	<<else>>
 		<<if $averyragerevealed gte 1 and C.npc.Avery.rage gte 60>>
-			scowl. "This shit again. You do seem intent on testing just how far you can push me." <<He>> scoffs. "I'll just have to remind you of your place. Soon.<<if $avery_mansion.jobs.includes("dungeon")>> The next time I take you to the dungeon, in fact.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
+			scowl. "This shit again. You do seem intent on testing just how far you can push me." <<He>> scoffs. "I'll just have to remind you of your place. Soon.<<if $avery_mansion?.jobs.includes("dungeon")>> The next time I take you to the dungeon, in fact.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
 			<br><br>
 			<<His>> hand moves to your hair, where <<he>> grabs a fistful. <<He>> yanks your head back, pulling a<<if $speech_attitude is "bratty">> strangled<</if>> cry from you. <<gpain>><<pain 1>>
 			<br><br>
@@ -5593,7 +5593,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 			<br><br>
 			<<He>> momentarily tightens <<his>> grip before releasing you. Your scalp aches as a tense, suffocating silence takes over the helicopter's cabin.
 		<<elseif $averyragerevealed gte 1 and C.npc.Avery.rage gte 20>>
-			frown. "This nonsense again?" <<He>> narrows <<his>> eyes, <<his>> hand dropping from your chin. "We'll need to have a conversation about this attitude of yours sooner or later.<<if $avery_mansion.jobs.includes("dungeon")>> Perhaps the next time I take you to the dungeon.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
+			frown. "This nonsense again?" <<He>> narrows <<his>> eyes, <<his>> hand dropping from your chin. "We'll need to have a conversation about this attitude of yours sooner or later.<<if $avery_mansion?.jobs.includes("dungeon")>> Perhaps the next time I take you to the dungeon.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
 			<br><br>
 			<<He>> leans in, staring at you coldly.<<if $avery_fate is "ascended" or C.npc.Avery.rage gte 50>> You feel a shiver go up your spine at the sight. <<gstress>><<stress 3>><</if>>
 			<br><br>
@@ -5685,7 +5685,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 		<br>
 	<<else>>
 		<<if $averyragerevealed gte 1 and C.npc.Avery.rage gte 60>>
-			scowl. "This shit again. You do seem intent on testing just how far you can push me." <<He>> scoffs. "I'll just have to remind you of your place. Soon.<<if $avery_mansion.jobs.includes("dungeon")>> The next time I take you to the dungeon, in fact.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
+			scowl. "This shit again. You do seem intent on testing just how far you can push me." <<He>> scoffs. "I'll just have to remind you of your place. Soon.<<if $avery_mansion?.jobs.includes("dungeon")>> The next time I take you to the dungeon, in fact.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
 			<br><br>
 			<<His>> hand moves to your hair, where <<he>> grabs a fistful. <<He>> yanks your head back, pulling a<<if $speech_attitude is "bratty">> strangled<</if>> cry from you. <<gpain>><<pain 1>>
 			<br><br>
@@ -5693,7 +5693,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 			<br><br>
 			<<link [[Next|Avery Helicopter Rape]]>><<set $molestationstart to 1>><</link>>
 		<<elseif $averyragerevealed gte 1 and C.npc.Avery.rage gte 20>>
-			frown. "This nonsense again?" <<He>> narrows <<his>> eyes, <<his>> hand dropping from your chin. "We'll need to have a conversation about this attitude of yours sooner or later.<<if $avery_mansion.jobs.includes("dungeon")>> Perhaps the next time I take you to the dungeon.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
+			frown. "This nonsense again?" <<He>> narrows <<his>> eyes, <<his>> hand dropping from your chin. "We'll need to have a conversation about this attitude of yours sooner or later.<<if $avery_mansion?.jobs.includes("dungeon")>> Perhaps the next time I take you to the dungeon.<</if>> But for the time being..." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
 			<br><br>
 			<<He>> leans in, staring at you coldly.<<if $avery_fate is "ascended" or C.npc.Avery.rage gte 50>> You feel a shiver go up your spine at the sight. <<gstress>><<stress 3>><</if>>
 			<br><br>
@@ -5743,7 +5743,7 @@ As the helicopter continues its route towards the $avery_helicopter.destination,
 	<<link [[Next|Avery Helicopter 3]]>><<set $phase to 4>><<unset $phase2>><</link>>
 	<br>
 <<else>>
-	frown. "Teasing me<<if C.npc.Avery.rage gte 10>> again<</if>>? How cruel. And after all I've done for you." <<He>> clicks <<his>> tongue and pulls away. "Mischief is cute, but only in small doses, <<pcpetname "Avery">>. I'd keep that in mind. It wouldn't do for you to test anyone's patience." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
+	Avery frowns. "Teasing me<<if C.npc.Avery.rage gte 10>> again<</if>>? How cruel. And after all I've done for you." <<He>> clicks <<his>> tongue and pulls away. "Mischief is cute, but only in small doses, <<pcpetname "Avery">>. I'd keep that in mind. It wouldn't do for you to test anyone's patience." <<garage>><<npcincr Avery rage 1>><<if $avery_mansion>><<ldom>><<npcincr Avery dom -1>><</if>>
 	<br><br>
 	<<link [[Next|Avery Helicopter 3]]>><<set $phase to 4>><<unset $phase2>><</link>>
 <</if>>
