@@ -258,6 +258,7 @@
 				<<case "winter">><<icon "forest-garden-winter.png">>
 				<<default>><<icon "forest-garden-spring.png">>
 			<</switch>>
+		<<case "search">><<icon "actions/explore.png">>
 		<<default>><<icon "forest.png">>
 	<</switch>>
 <</widget>>
