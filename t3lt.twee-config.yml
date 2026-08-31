@@ -2069,6 +2069,8 @@ sugarcube-2:
       name: blindfoldintro
     blindfoldremove:
       name: blindfoldremove
+    bloodmoon_tourist_beachpark:
+      name: bloodmoon_tourist_beachpark
     body_size_text:
       description: |-
         Prints random appropriate description of pc's physique
