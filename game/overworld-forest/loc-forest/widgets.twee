@@ -3163,15 +3163,15 @@
 /* TODO: Forest Travel Icons */
 <<widget "forestTravelIcon">>
 	<<if $forest lte 0>>
-		<<set _depthBand to "outskirts">>
+		<<set _depth to "outskirts">>
 	<<elseif $forest lte 20>>
-		<<set _depthBand to "sparse">>
+		<<set _depth to "sparse">>
 	<<elseif $forest lte 50>>
-		<<set _depthBand to "nature">>
+		<<set _depth to "nature">>
 	<<elseif $forest lte 99>>
-		<<set _depthBand to "canopy">>
+		<<set _depth to "canopy">>
 	<<else>>
-		<<set _depthBand to "asylum">>
+		<<set _depth to "asylum">>
 	<</if>>
-	<<icon `"forest-depth/" + _args[0] + "-" + _depthBand + ".png"`>>
+	<<icon `_args[0] + "-" + _depth + ".png"`>>
 <</widget>>

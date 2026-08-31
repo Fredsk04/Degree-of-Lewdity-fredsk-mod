@@ -1130,15 +1130,18 @@
 
 <<widget "moorTravelIcon">>
 	<<if $moor lte 0>>
-		<<set _depthBand to "plain">>
+		<<set _depth to "plain">>
 	<<elseif $moor lte 20>>
-		<<set _depthBand to "heather">>
+		<<set _depth to "heather">>
 	<<elseif $moor lte 50>>
-		<<set _depthBand to "bushes">>
+		<<set _depth to "bushes">>
 	<<elseif $moor lte 99>>
-		<<set _depthBand to "wetland">>
+		<<set _depth to "wetland">>
 	<<else>>
-		<<set _depthBand to "castle">>
+		<<set _depth to "castle">>
 	<</if>>
-	<<icon `"moor-depth/" + _args[0] + "-" + _depthBand + ".png"`>>
+	<<if Time.season is "winter">>
+		<<set _depth to _depth + "-winter">>
+	<</if>>
+	<<icon `_args[0] + "-" + _depth + ".png"`>>
 <</widget>>

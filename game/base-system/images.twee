@@ -519,6 +519,11 @@
 	<<switch _args[0]>>
 		<<case "remy">><<icon "estate.png">>
 		<<case "remy cottage">><<icon "remy-cottage.png">>
+		<<case "search">>
+			<<switch Time.season>>
+				<<case "winter">><<icon "moor-search-winter.png">>
+				<<default>><<icon "moor-search.png">>
+			<</switch>>
 		<<default>><<icon "moor.png">>
 	<</switch>>
 <</widget>>
@@ -626,7 +631,11 @@
 		<<case "snare_bait">><<icon "bird-tower/snare-bait.png">>
 		<<case "snare_lurker">><<icon "bird-tower/snare-lurker.gif">>
 		<<case "sing">><<icon "sing.png">>
-		<<case "tower">><<icon "bird-tower/tower.png">>
+		<<case "tower">>
+			<<switch Time.season>>
+				<<case "winter">><<icon "bird-tower/tower-winter.png">>
+				<<default>><<icon "bird-tower/tower.png">>
+			<</switch>>
 		<<case "tools">><<icon "bird-tower/toolbox.png">>
 		<<case "pot">><<icon "bird-tower/cooking-pot.png">>
 		<<case "pot_cook">>

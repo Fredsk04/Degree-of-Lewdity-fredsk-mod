@@ -200,7 +200,7 @@
 		<br><br>
 	<</if>>
 
-	<<foresticon "search">><<link `'Search nearby (<span class="travelTime">' + _travelTimeString + '</span>)'` "Moor">><<moorTravel "search">><</link>><<gtreasure>>
+	<<mooricon "search">><<link `'Search nearby (<span class="travelTime">' + _travelTimeString + '</span>)'` "Moor">><<moorTravel "search">><</link>><<gtreasure>>
 	<br><br>
 
 	<<if $moor gt 0>>
