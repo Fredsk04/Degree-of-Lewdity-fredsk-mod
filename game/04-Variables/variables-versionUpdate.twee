@@ -7502,6 +7502,10 @@
 		<<set $options.fishingBaitSelection to "sidebar">>
 	<</if>>
 
+	<<if $foodstuff.cod?.supermarket>>
+		<<unset $foodstuff.cod.supermarket>>
+	<</if>>
+
 	<!-- The dark skin percentage became a lightest/most common/darkest skin tone range
 	that goes from 0-100 from lightest to darkest tone.  Ivory Wraith's "ghost" is a skin type rather than a tone now. -->
 	<<if $settings.skinToneMode is undefined>>
