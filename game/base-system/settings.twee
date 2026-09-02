@@ -515,6 +515,12 @@
 	<<updatehistorycontrols>>
 	<<presets _namedNpcPreset "save">>
 	<<initnpcgender>>
+	<<if _namedNpcFemaleGenitals and _namedNpcFemaleGenitals isnot "random">>
+		<<assignNPCGenitalsByPronounCore "f" _namedNpcFemaleGenitals>>
+	<</if>>
+	<<if _namedNpcMaleGenitals and _namedNpcMaleGenitals isnot "random">>
+		<<assignNPCGenitalsByPronounCore "m" _namedNpcMaleGenitals>>
+	<</if>>
 	<<updatePersistentNPCs>>
 	<<hirsuteHideCheck>>
 	<<generateTipsList>>
@@ -694,12 +700,30 @@
 				</div>
 
 				<div class="settingsToggleItem">
-					<span class="gold">Named NPC Genders:</span>
+					<span class="gold">Named NPC Genders:</span> <mouse class="tooltip linkBlue">(?)<span>Individual Named NPC Genders/Genitals can be changed before starting the game or mid-game under Named NPC Settings</span></mouse>
 					<br>
 					<<if _namedNpcPreset is undefined>><<set _namedNpcPreset to "namedNpcDefaultGender">><</if>>
 					<label>All Male <<radiobutton "_namedNpcPreset" "namedNpcAllMaleGender" autocheck>></label> |
 					<label><<print $passage is "Start" ? "Random Genders" : "Current Genders">> <<radiobutton "_namedNpcPreset" "namedNpcDefaultGender" autocheck>></label> |
 					<label>All Female <<radiobutton "_namedNpcPreset" "namedNpcAllFemaleGender" autocheck>></label>
+				</div>
+
+				<div class="settingsToggleItem">
+					<span class="gold">Female Named NPC Genitals:</span>
+					<br>
+					<<if _namedNpcFemaleGenitals is undefined>><<set _namedNpcFemaleGenitals to "random">><</if>>
+					<label>Random <<radiobutton "_namedNpcFemaleGenitals" "random" autocheck>></label> |
+					<label>Penis <<radiobutton "_namedNpcFemaleGenitals" "m" autocheck>></label> |
+					<label>Vagina <<radiobutton "_namedNpcFemaleGenitals" "f" autocheck>></label>
+				</div>
+
+				<div class="settingsToggleItem">
+					<span class="gold">Male Named NPC Genitals:</span>
+					<br>
+					<<if _namedNpcMaleGenitals is undefined>><<set _namedNpcMaleGenitals to "random">><</if>>
+					<label>Random <<radiobutton "_namedNpcMaleGenitals" "random" autocheck>></label> |
+					<label>Penis <<radiobutton "_namedNpcMaleGenitals" "m" autocheck>></label> |
+					<label>Vagina <<radiobutton "_namedNpcMaleGenitals" "f" autocheck>></label>
 				</div>
 
 				<div class="settingsToggleItem">
@@ -2415,6 +2439,18 @@
 				Genitals:
 				<<link "Penis">><<assignAllNPCs "gender" "m">><</link>> | <<link "Vagina">><<assignAllNPCs "gender" "f">><</link>>
 				<br>
+				<span @class="$passage is 'Start' ? 'link-disabled' : ''">
+					Male NNPC genitals:
+					<<link "Penises">><<assignNPCGenitalsByPronoun "m" "m">><</link>> | <<link "Vaginas">><<assignNPCGenitalsByPronoun "m" "f">><</link>>
+					<br>
+					Female NNPC genitals:
+					<<link "Vaginas">><<assignNPCGenitalsByPronoun "f" "f">><</link>> | <<link "Penises">><<assignNPCGenitalsByPronoun "f" "m">><</link>>
+				</span>
+				<br>
+				<<if $passage is "Start">>
+					<span class="small-description">These can only be set after you start a game.</span>
+					<br>
+				<</if>>
 				Penis size:
 				<<set _penisNames to ["", "Tiny", "Average", "Thick", "Huge"]>> /* the empty first element is necessary because _j starts at 1 */
 				<<for _j to 1; _j lt _penisNames.length; _j++>>
@@ -2521,7 +2557,7 @@
 			<<set $NPCName[$_i].breastsdesc to $_i > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
 		<</if>>
 	<</for>>
-	<<if $passage isnot "start" and $per_npc and Object.keys($per_npc).length gt 0>>
+	<<if $passage isnot "start" and $per_npc and Object.keys($per_npc).length gt 0 and ($_characteristic isnot "gender" or $_value isnot "h")>>
 		<<for $_i range Object.keys($per_npc)>>
 			<<set $per_npc[$_i][$_characteristic] to $_value>>
 			<<if $_characteristic is "breastsize">>
@@ -2530,7 +2566,35 @@
 			<</if>>
 		<</for>>
 	<</if>>
+	<<if $_characteristic is "gender" or $_characteristic is "pronoun">>
+		<<initnpcgender>>
+		<<updatePersistentNPCs>>
+	<</if>>
 	<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
+<</widget>>
+
+<<widget "assignNPCGenitalsByPronoun">>
+	<<assignNPCGenitalsByPronounCore _args[0] _args[1]>>
+	<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
+<</widget>>
+
+<<widget "assignNPCGenitalsByPronounCore">>
+	<<set $_pronounFilter to _args[0]>>
+	<<set $_value to _args[1]>>
+	<<for $_i to 0; $_i lt $NPCName.length; $_i++>>
+		<<if $NPCName[$_i].pronoun is $_pronounFilter>>
+			<<set $NPCName[$_i].gender to $_value>>
+		<</if>>
+	<</for>>
+	<<if $_value isnot "h" and $passage isnot "Start" and $per_npc and Object.keys($per_npc).length gt 0>>
+		<<for $_i range Object.keys($per_npc)>>
+			<<if $per_npc[$_i].pronoun is $_pronounFilter>>
+				<<set $per_npc[$_i].gender to $_value>>
+			<</if>>
+		<</for>>
+	<</if>>
+	<<initnpcgender>>
+	<<updatePersistentNPCs>>
 <</widget>>
 
 <<widget "exportsettings">>
