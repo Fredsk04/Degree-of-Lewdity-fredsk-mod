@@ -71,8 +71,7 @@
 					<<else>>
 						<<set _npcs.npc[_name] to {
 							pronoun: _pronoun,
-							gender: _gender,
-							skincolour: "none"
+							gender: _gender
 						}>>
 					<</if>>
 				<</for>>
@@ -236,6 +235,12 @@
 			<<set _args[0].penissizemin to _args[0].penissizemax>>
 			<<set _args[0].penissizemax to _temp>>
 		<</if>>
+		<<if _args[0].skinToneMin isnot undefined and _args[0].skinToneMode isnot undefined and _args[0].skinToneMax isnot undefined>>
+			<<set _skinTones to [_args[0].skinToneMin, _args[0].skinToneMode, _args[0].skinToneMax].sort((a, b) => a - b)>>
+			<<set _args[0].skinToneMin to _skinTones[0]>>
+			<<set _args[0].skinToneMode to _skinTones[1]>>
+			<<set _args[0].skinToneMax to _skinTones[2]>>
+		<</if>>
 		<ul>
 			<<for $_label, $_value range _args[0]>>
 				<<unset _altValue>>
@@ -270,13 +275,21 @@
 								<<set _valid to validateValue(_object, $_value)>>
 							<</if>>
 							Numbered link navigation: <span class="green"><<print (_altValue2 isnot undefined ? _altValue2 : $_value) is false ? "Disabled" : "Enabled">></span>
-						<<case "maleChance" "maleChanceMale" "maleChanceFemale" "femaleNPCPenisChance" "maleNPCVaginaChance" "maleVictimChance" "npcVirginChanceStudent" "npcVirginChanceAdult" "straponChance" "darkSkinChance" "beastMaleChance" "beastMaleChanceMale" "beastMaleChanceFemale" "monsterChance">>
+						<<case "maleChance" "maleChanceMale" "maleChanceFemale" "femaleNPCPenisChance" "maleNPCVaginaChance" "maleVictimChance" "npcVirginChanceStudent" "npcVirginChanceAdult" "straponChance" "beastMaleChance" "beastMaleChanceMale" "beastMaleChanceFemale" "monsterChance">>
 							<<set _object to _validatorObject["settings"][$_label]>>
 							<<if _object isnot undefined>>
 								<<set _valid to validateValue(_object, $_value)>>
 							<</if>>
 							<<set _displayName to _validatorObject["settings"][$_label]["displayName"]>>
 							<<print _displayName>> <span class="green"><<print (_altValue2 isnot undefined ? _altValue2 : $_value) + "%">></span>
+						<<case "skinToneMin" "skinToneMode" "skinToneMax">>
+							<<set _object to _validatorObject["settings"][$_label]>>
+							<<if _object isnot undefined>>
+								<<set _valid to validateValue(_object, $_value)>>
+							<</if>>
+							<<set _displayName to _validatorObject["settings"][$_label]["displayName"]>>
+							<<set _currentValue to (_altValue2 isnot undefined ? _altValue2 : $_value)>>
+							<<print _displayName>> <span class="green"><<print _currentValue>> (<<print setup.colours.getSkinToneLabel(_currentValue)>>)</span>
 						<<case "eyeselect" "hairselect" "awareselect" "background" "gamemode">>
 							<<set _object to _validatorObject[$_label]>>
 							<<if _object isnot undefined>>
@@ -430,7 +443,11 @@
 							<<if _args[1]>>
 								<<set _object to _validatorObject[$_label]>>
 								<<set _displayName to _validatorObject[$_label]["displayName"]>>
-								<<set _currentValue to (_altValue2 isnot undefined ? _validatorObject[$_label]["textMap"][_altValue2] : _validatorObject[$_label]["textMap"][$_value])>>
+								<<if $_label is "skincolour">>
+									<<set _currentValue to setup.colours.getSkinToneLabel(_altValue2 isnot undefined ? _altValue2 : $_value)>>
+								<<else>>
+									<<set _currentValue to (_altValue2 isnot undefined ? _validatorObject[$_label]["textMap"][_altValue2] : _validatorObject[$_label]["textMap"][$_value])>>
+								<</if>>
 
 								<<if $_label is "pronoun">>
 									<<set $_npcGender to _currentValue>>

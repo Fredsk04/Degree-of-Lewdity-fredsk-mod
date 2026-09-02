@@ -737,11 +737,7 @@
 	<</if>>
 	<<set $NPCList[_n].chest to ($NPCList[_n].clothes.upper.name is "naked" ? 0 : "clothed")>>
 
-	<<if random(1, 100) lte $settings.darkSkinChance>>
-		<<set $NPCList[_n].skincolour to "black">>
-	<<else>>
-		<<set $NPCList[_n].skincolour to "white">>
-	<</if>>
+	<<set $NPCList[_n].skincolour to randomSkinTone()>>
 
 	<<rng>>
 	<<if $rng gte 81>>

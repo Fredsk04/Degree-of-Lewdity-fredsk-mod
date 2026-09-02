@@ -24,7 +24,6 @@
 	<<set $background to "waif">>
 	<<set $startingseason to "autumn">>
 	<<set $gamemode to "normal">>
-	<<set $settings.darkSkinChance to 10>>
 	<<set $settings.swarmsEnabled to true>>
 	<<set $settings.spidersEnabled to true>>
 	<<set $settings.slugsEnabled to true>>
@@ -102,6 +101,9 @@
 	<<set $settings.tendingYieldModifier to 5>>
 	<<set $notifyUpdate = true>>
 	<<set _tan to 0>>
+	<<set $settings.skinToneMin to 0>>
+	<<set $settings.skinToneMode to 50>>
+	<<set $settings.skinToneMax to 100>>
 
 	<<startingPlayerImageReset>>
 <</widget>>
@@ -1594,9 +1596,11 @@
 				</span>
 				<<numberslider "$settings.npcVirginChanceAdult" $settings.npcVirginChanceAdult 0 100 1>>
 			</div>
-			<div class="settingsToggleItemWide numberslider-inline">
-				<span class="gold">Likelihood of NPCs with Dark Skin:</span>
-				<<numberslider "$settings.darkSkinChance" $settings.darkSkinChance 0 100 1>>
+			<div class="settingsToggleItemWide">
+				<span class="gold">NPC Skin Tones:
+				<mouse class="tooltip linkBlue">(?)<span>Drag the handles to choose the lightest and darkest skin generated NPCs can have. Skin tones cluster around the most common tone. Randomly generated NNPC skin tones will fall within the boundaries. NNPCs can also have their skin tones manually set outside these values in their custom settings. Skin tone has no effect on gameplay. It only changes how NPCs look during sex/combat, and the skin tone their children inherit.</span></mouse>
+				</span>
+				<<skinToneRange>>
 			</div>
 		</div>
 	</div>
@@ -2411,7 +2415,7 @@
 				<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
 			<</link>>
 			|
-			<<link "Skin colours">>
+			<<link "Skin tones">>
 				<<initnpcskin "skincolour">>
 				<<updatePersistentNPCs "skincolour">>
 				<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
@@ -2463,8 +2467,8 @@
 					<</capture>>
 				<</for>>
 				<br>
-				Skin colour:
-				<<link "Pale">><<assignAllNPCs "skincolour" "white">><</link>> | <<link "Dark">><<assignAllNPCs "skincolour" "black">><</link>>
+				Skin tone:
+				<<link "Lightest">><<assignAllNPCs "skincolour" 0>><</link>> | <<link "Medium">><<assignAllNPCs "skincolour" 50>><</link>> | <<link "Darkest">><<assignAllNPCs "skincolour" 100>><</link>>
 			<</foldout>>
 		</div>
 		<hr>
@@ -2754,27 +2758,23 @@
 
 
 		<div class="settingsToggleItem">
-			<span class="gold">Skin Colour:</span>
+			<span class="gold">Skin Tone:</span>
 			<br>
 			<<if $NPCName[_npcId].nam is "Black Wolf">>/*disable skin colour toggle when player has BW set to 'always a beast'*/
 				<span data-target="blackwolfmonster" data-disabledif="V.blackwolfmonster===0">
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "white" autocheck>> Pale</label> |
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "black" autocheck>> Dark</label>
+				<<npcSkinTone _npcId>>
 				</span>
 			<<elseif $NPCName[_npcId].nam is "Great Hawk">>/*disable skin colour toggle when player has GH set to 'always a beast'*/
 				<span data-target="greathawkmonster" data-disabledif="V.greathawkmonster===0">
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "white" autocheck>> Pale</label> |
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "black" autocheck>> Dark</label>
+				<<npcSkinTone _npcId>>
 				</span>
 			<<elseif $NPCName[_npcId].nam is "Night Monster">>/*disable skin colour toggle when player has NM set to 'always a beast'*/
 				<span data-target="nightmonstermonster" data-disabledif="V.nightmonstermonster===0">
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "white" autocheck>> Pale</label> |
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "black" autocheck>> Dark</label>
+				<<npcSkinTone _npcId>>
 				</span>
 			<<else>>
-				<span data-target="npcname-npcidskincolour" data-disabledif="V.NPCName[T.npcId].skincolour==='ghost'">
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "white" autocheck>> Pale</label> |
-				<label><<radiobutton "$NPCName[_npcId].skincolour" "black" autocheck>> Dark</label>
+				<span data-target="npcname-npcidskincolour" data-disabledif="V.NPCName[T.npcId].skinType==='ghost'">
+				<<npcSkinTone _npcId>>
 				</span>
 			<</if>>
 		</div>
@@ -2968,10 +2968,15 @@
 				}>>
 			</div>
 			<div class="settingsToggleItem">
-				<span class="gold">Skin Colour:</span>
+				<span class="gold">Skin Tone:</span>
 				<br>
-				<label><<radiobutton "$per_npc[_pNPCId].skincolour" "white" autocheck>> Pale</label> |
-				<label><<radiobutton "$per_npc[_pNPCId].skincolour" "black" autocheck>> Dark</label>
+				<<if typeof $per_npc[_pNPCId].skincolour === "number">>
+					<<numberslider "$per_npc[_pNPCId].skincolour" $per_npc[_pNPCId].skincolour 0 100 1 {
+						value: v => setup.colours.getSkinToneSwatch(v),
+					}>>
+				<<else>>
+					<span class="small-description">Randomised.</span>
+				<</if>>
 			</div>
 		<</if>>
 	</div>
@@ -3024,6 +3029,40 @@
 		<</link>>
 	</div>
 	<<run $(() => {wikifier("featsMerge")})>>
+<</widget>>
+
+<<widget "skinToneRange">>
+	<div class="skinToneRange" @style="'--skin-gradient: linear-gradient(to right, ' + setup.colours.skin_options.gyaru.gradient.join(', ') + ')'">
+		<<for _handle range [["min", "Min", "Lightest"], ["mean", "Mode", "Most common"], ["max", "Max", "Darkest"]]>>
+			<<set _tone to $settings["skinTone" + _handle[1]]>>
+			<input type="range" min="0" max="100" step="1" @data-skin="_handle[0]" @data-tip="_handle[2] + ' skin tone'" @value="_tone"
+				@style="'--skin-thumb: ' + setup.colours.getSkinRgb(setup.colours.skin_options.gyaru, _tone / 100)">
+		<</for>>
+		<span class="skinToneTip"></span>
+	</div>
+<</widget>>
+
+<<widget "npcSkinTone">>
+	<<set _npcId to _args[0]>>
+	<<capture _npcId>>
+		<<if $NPCName[_npcId].skinType is "ghost">>
+			<span class="small-description">Ghostly pale.</span>
+		<<elseif typeof $NPCName[_npcId].skincolour === "number">>
+			<<numberslider "$NPCName[_npcId].skincolour" $NPCName[_npcId].skincolour 0 100 1 {
+				value: v => setup.colours.getSkinToneSwatch(v),
+			}>>
+			<<link "Randomise">>
+				<<initnpcskinsingle _npcId "skincolour">>
+				<<displaySettings "npcSettings">>
+			<</link>>
+		<<else>>
+			<span class="small-description">Randomised when the game starts.</span>
+			<<link "Set tone">>
+				<<set $NPCName[_npcId].skincolour to Math.clamp($settings.skinToneMode ?? 50, 0, 100)>>
+				<<displaySettings "npcSettings">>
+			<</link>>
+		<</if>>
+	<</capture>>
 <</widget>>
 
 :: Settings [exitCheckBypass]
