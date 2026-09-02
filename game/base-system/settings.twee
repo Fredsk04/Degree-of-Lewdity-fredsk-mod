@@ -318,9 +318,6 @@
 			<<case "default">>
 				<div class="my-1"><span class="gold bold">Current Settings:</span> <i>Adjustable</i></div>
 				<<button "Start Game!">>
-					<<presets _kinkPreset "save">>
-					<<presets _namedNpcPreset "save">>
-					<<presets _monstersPreset "save">>
 					<<if _pregnancytype is "disabled">>
 						<<set $settings.playerPregnancyHumanEnabled to false>>
 						<<set $settings.playerPregnancyBeastEnabled to false>>
@@ -330,8 +327,6 @@
 					<<else>>
 						<<set $settings.pregnancyType to _pregnancytype or "realistic">>
 						<<set $settings.playerPregnancyHumanEnabled to true>>
-						<<set $settings.playerPregnancyBeastEnabled to true>>
-						<<set $settings.playerPregnancyEggLayingEnabled to true>>
 						<<set $settings.npcPregnancyEnabled to true>>
 						<<set $settings.nnpcPregnancyEnabled to true>>
 					<</if>>
@@ -513,7 +508,6 @@
 		<<set $feats.pregnancyLocked to true>>
 	<</if>>
 	<<updatehistorycontrols>>
-	<<presets _namedNpcPreset "save">>
 	<<initnpcgender>>
 	<<if _namedNpcFemaleGenitals and _namedNpcFemaleGenitals isnot "random">>
 		<<assignNPCGenitalsByPronounCore "f" _namedNpcFemaleGenitals>>
@@ -703,9 +697,9 @@
 					<span class="gold">Named NPC Genders:</span> <mouse class="tooltip linkBlue">(?)<span>Individual Named NPC Genders/Genitals can be changed before starting the game or mid-game under Named NPC Settings</span></mouse>
 					<br>
 					<<if _namedNpcPreset is undefined>><<set _namedNpcPreset to "namedNpcDefaultGender">><</if>>
-					<label>All Male <<radiobutton "_namedNpcPreset" "namedNpcAllMaleGender" autocheck>></label> |
-					<label><<print $passage is "Start" ? "Random Genders" : "Current Genders">> <<radiobutton "_namedNpcPreset" "namedNpcDefaultGender" autocheck>></label> |
-					<label>All Female <<radiobutton "_namedNpcPreset" "namedNpcAllFemaleGender" autocheck>></label>
+					<label>All Male <<radiovar "_namedNpcPreset" "namedNpcAllMaleGender">><<presets _namedNpcPreset "save">><</radiovar>></label> |
+					<label><<print $passage is "Start" ? "Random Genders" : "Current Genders">> <<radiovar "_namedNpcPreset" "namedNpcDefaultGender">><<presets _namedNpcPreset "save">><</radiovar>></label> |
+					<label>All Female <<radiovar "_namedNpcPreset" "namedNpcAllFemaleGender">><<presets _namedNpcPreset "save">><</radiovar>></label>
 				</div>
 
 				<div class="settingsToggleItem">
@@ -789,9 +783,9 @@
 						<<if _monstersPreset is undefined>><<set _monstersPreset to "monstersDefault">><</if>>
 						<span class="gold">Replace Beasts with Monster People:</span>
 						<br>
-						<label>All the time <<radiobutton "_monstersPreset" "monstersAll" autocheck>></label> |
-						<label>Only when hallucinating <<radiobutton "_monstersPreset" "monstersDefault" autocheck>></label> |
-						<label>Never <<radiobutton "_monstersPreset" "monstersNone" autocheck>></label>
+						<label>All the time <<radiovar "_monstersPreset" "monstersAll">><<presets _monstersPreset "save">><</radiovar>></label> |
+						<label>Only when hallucinating <<radiovar "_monstersPreset" "monstersDefault">><<presets _monstersPreset "save">><</radiovar>></label> |
+						<label>Never <<radiovar "_monstersPreset" "monstersNone">><<presets _monstersPreset "save">><</radiovar>></label>
 					<<else>>
 						<<monsterSettings>>
 					<</if>>
@@ -802,13 +796,13 @@
 						<br>
 						<<if _kinkPreset is undefined>><<set _kinkPreset to "kinkDefault">><</if>>
 						<label><mouse class="tooltip" style="border-bottom: 2px dotted var(--link)">Vanilla<span>All beast-related toggles are disabled, as well as plant people, tentacles, slimes, lactation, facesitting, double penetration, and hypnosis.</span></mouse>
-						<<radiobutton "_kinkPreset" "kinkVanilla" autocheck>></label> |
+						<<radiovar "_kinkPreset" "kinkVanilla">><<presets _kinkPreset "save">><</radiovar>></label> |
 						<label><mouse class="tooltip" style="border-bottom: 2px dotted var(--link)">Reasonably Debauched<span>Default settings. All kinks are enabled, except for watersports.</span></mouse>
-						<<radiobutton "_kinkPreset" "kinkDefault" autocheck>></label> |
+						<<radiovar "_kinkPreset" "kinkDefault">><<presets _kinkPreset "save">><</radiovar>></label> |
 						<label><mouse class="tooltip" style="border-bottom: 2px dotted var(--link)">No Beasts<span>All beast-related settings are disabled, including bestiality, swarms, vore, parasites, spiders, slugs, wasps, lurkers, bees, and horses.</span></mouse>
-						<<radiobutton "_kinkPreset" "kinkNoBeasts" autocheck>></label> |
+						<<radiovar "_kinkPreset" "kinkNoBeasts">><<presets _kinkPreset "save">><</radiovar>></label> |
 						<label><mouse class="tooltip" style="border-bottom: 2px dotted var(--link)">Anything Goes<span>All kinks are enabled, including watersports.</span></mouse>
-						<<radiobutton "_kinkPreset" "kinkEverything" autocheck>></label>
+						<<radiovar "_kinkPreset" "kinkEverything">><<presets _kinkPreset "save">><</radiovar>></label>
 					</div>
 					<div class="settingsToggleItem">
 						<i><<= _selectedStart is "custom" ? "To change" : "For more control over">> fetish and gameplay settings, visit the <span class="teal"><<= _selectedStart is "default" ? "Custom Start" : "Game Settings">></span> tab. Gameplay settings can still be changed after you start the game.</i>
@@ -2551,18 +2545,21 @@
 	<<set $_characteristic to _args[0]>>
 	<<set $_value to _args[1]>>
 	<<for $_i to 0; $_i lt $NPCName.length; $_i++>>
+		<<if $_characteristic is "gender" and getActivePregnancies($NPCName[$_i].nam).length>>
+			<<continue>>
+		<</if>>
 		<<set $NPCName[$_i][$_characteristic] to $_value>>
 		<<if $_characteristic is "breastsize">>
-			<<set $NPCName[$_i].breastdesc to $_i > 0 ? setup.breastsizes[$_value] + " breast" : "nipple">>
-			<<set $NPCName[$_i].breastsdesc to $_i > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
+			<<set $NPCName[$_i].breastdesc to $_value > 0 ? setup.breastsizes[$_value] + " breast" : "nipple">>
+			<<set $NPCName[$_i].breastsdesc to $_value > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
 		<</if>>
 	<</for>>
 	<<if $passage isnot "start" and $per_npc and Object.keys($per_npc).length gt 0 and ($_characteristic isnot "gender" or $_value isnot "h")>>
 		<<for $_i range Object.keys($per_npc)>>
 			<<set $per_npc[$_i][$_characteristic] to $_value>>
 			<<if $_characteristic is "breastsize">>
-				<<set $per_npc[$_i].breastdesc to $_i > 0 ? setup.breastsizes[$_value] + " breast" : "nipple">>
-				<<set $per_npc[$_i].breastsdesc to $_i > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
+				<<set $per_npc[$_i].breastdesc to $_value > 0 ? setup.breastsizes[$_value] + " breast" : "nipple">>
+				<<set $per_npc[$_i].breastsdesc to $_value > 0 ? setup.breastsizes[$_value] + " breasts" : "nipples">>
 			<</if>>
 		<</for>>
 	<</if>>
@@ -2582,7 +2579,7 @@
 	<<set $_pronounFilter to _args[0]>>
 	<<set $_value to _args[1]>>
 	<<for $_i to 0; $_i lt $NPCName.length; $_i++>>
-		<<if $NPCName[$_i].pronoun is $_pronounFilter>>
+		<<if $NPCName[$_i].pronoun is $_pronounFilter and !getActivePregnancies($NPCName[$_i].nam).length>>
 			<<set $NPCName[$_i].gender to $_value>>
 		<</if>>
 	<</for>>
