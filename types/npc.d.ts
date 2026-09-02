@@ -106,7 +106,7 @@ declare global {
 
 		insecurity: string;
 		skincolour?: number;
-		skinType?: "ghost";
+		skinType?: "skin" | "ghost";
 		eyeColour: string;
 		hairColour: string;
 
