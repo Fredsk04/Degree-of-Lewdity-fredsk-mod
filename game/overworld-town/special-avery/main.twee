@@ -4943,7 +4943,7 @@ You climb up the ladder and sit down beside Avery. <<He>> shuts the door while y
 	<</if>>
 <</if>>
 <<if $chef_avery>>
-	<<link [[The café|Avery Helicopter Destination]]>><<set $avery_helicopter.destination to "cafe">><</link>>
+	<<link [[The cafe|Avery Helicopter Destination]]>><<set $avery_helicopter.destination to "cafe">><</link>>
 	<br>
 <</if>>
 <<if $photo_known>>
