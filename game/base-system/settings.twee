@@ -2970,7 +2970,7 @@
 			<div class="settingsToggleItem">
 				<span class="gold">Skin Tone:</span>
 				<br>
-				<<if typeof $per_npc[_pNPCId].skincolour === "number">>
+				<<if $per_npc[_pNPCId].skincolour isnot undefined>>
 					<<numberslider "$per_npc[_pNPCId].skincolour" $per_npc[_pNPCId].skincolour 0 100 1 {
 						value: v => setup.colours.getSkinToneSwatch(v),
 					}>>
@@ -3047,7 +3047,7 @@
 	<<capture _npcId>>
 		<<if $NPCName[_npcId].skinType is "ghost">>
 			<span class="small-description">Ghostly pale.</span>
-		<<elseif typeof $NPCName[_npcId].skincolour === "number">>
+		<<elseif $NPCName[_npcId].skincolour isnot undefined>>
 			<<numberslider "$NPCName[_npcId].skincolour" $NPCName[_npcId].skincolour 0 100 1 {
 				value: v => setup.colours.getSkinToneSwatch(v),
 			}>>

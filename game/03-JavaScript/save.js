@@ -723,7 +723,6 @@ function compatibilityConversion(rawData) {
 			delete npc.skincolour;
 		} else if (npc?.skincolour === "white") npc.skincolour = 0;
 		else if (npc?.skincolour === "black") npc.skincolour = 70;
-		else if (typeof npc?.skincolour === "string") delete npc.skincolour;
 	}
 
 	return JSON.stringify(processed);
