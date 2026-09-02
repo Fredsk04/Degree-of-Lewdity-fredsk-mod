@@ -1198,6 +1198,9 @@ Zohar
 	<<set $NPCList[_npcno].index to _npcno>>
 	<<run EventSystem.push($passage, _npcno, $timeStamp)>>
 	<<set $index to _npcno>>
+
+	<<unset _strapIgnore>>
+	<<unset _condomIgnore>>
 <</widget>>
 
 <<widget "npcrelationship">>
