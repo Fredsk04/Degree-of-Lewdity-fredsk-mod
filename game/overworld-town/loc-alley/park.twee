@@ -25,7 +25,9 @@ You are in the park.
 		There is no one around.
 	<</if>>
 <</if>>
+
 Tulips grow in great patches near the riverbank.
+
 <<streeteffects>>
 <br><br>
 <<if $exposed gte 1>>
