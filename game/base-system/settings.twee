@@ -2579,6 +2579,8 @@
 	<<if $passage is "Start" or _args[0] is "namedNpcDefaultGender">>
 		<<unset _namedNpcPendingGender>>
 		<<presets _args[0] "save">>
+		<<initnpcgender>>
+		<<updatePersistentNPCs>>
 	<<else>>
 		<<set _namedNpcPendingGender to _args[0]>>
 	<</if>>
@@ -2592,6 +2594,8 @@
 		<br>
 		<<button "Yes">>
 			<<presets _namedNpcPendingGender "save">>
+			<<initnpcgender>>
+			<<updatePersistentNPCs>>
 			<<unset _namedNpcPendingGender>>
 			<<replace #namedNpcGenderConfirm>><</replace>>
 		<</button>>
