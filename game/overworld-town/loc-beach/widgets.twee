@@ -146,18 +146,60 @@
 
 <<widget "beachday6">>
 	<<if setup.clothes.lower[clothesIndex('lower', $worn.lower)].skirt isnot 1 and !$worn.lower.type.includes("naked")>>
-	<<generatey1>><<person1>>
-	You are strolling along the coast when a <<person>> tugs on your waistband, exposing your <<bottom>>. Before you can react, <<he>> dumps a large bucket of sand into your <<if $worn.under_lower.name is "naked" or $worn.under_lower.one_piece is 1>>$worn.lower.name<<else>>$worn.under_lower.name<</if>>. <<He>> gives you a hard spank before running off, presumably to find another victim to prank.
-	<br><br>
-	You do your best to shake the sand out of your clothing. Some of it inevitably becomes lodged in your butt crack, where it chafes and annoys you. <<gpain>><<gstress>><<pain 1>><<stress 2>>
+		<<generatey1>><<person1>>
+		You are strolling along the coast when a <<person>> tugs on your waistband, exposing your <<bottom>>. Before you can react, <<he>> dumps a large bucket of sand into your <<if $worn.under_lower.name is "naked" or $worn.under_lower.one_piece is 1>>$worn.lower.name<<else>>$worn.under_lower.name<</if>>. <<He>> gives you a hard spank before running off, presumably to find another victim to prank.
+		<br><br>
+		You do your best to shake the sand out of your clothing. Some of it inevitably becomes lodged in your butt crack, where it chafes and annoys you. <<gpain>><<gstress>><<pain 1>><<stress 2>>
+		<br><br>
+		<<destinationBeach "Next">><<endevent>><<set $eventskip to 1>><</destinationBeach>>
+	<<else>>
+		A gust of wind blows in from the ocean, pleasantly caressing your skin.
+		<<lstress>><<stress -2>>
+		<br><br>
+		<<destinationBeach "Next">><<set $eventskip to 1>><</destinationBeach>>
+	<</if>>
+<</widget>>
+
+<<widget "bloodmoon_tourist_beachpark">>
+	<<addinlineevent "bloodmoonTourist1">>
+		You see a trio gazing at the red moon in the distance. You catch a bit of their conversation.
+		<br><br>
+		"It's strange how they get blood moons every month here, right?"<br>
+		"It's just light pollution."<br>
+		"Or… What if it's something supernatural?"<br>
+		"Don't be absurd."
+	<</addinlineevent>>
+	<<addinlineevent "bloodmoonTourist2">>
+		You see a couple gazing at the red moon in the distance. You catch a bit of their conversation.
+		<br><br>
+		"How romantic. If I lived here, I'd come to look at this sight every time."<br>
+		"You'd probably get sick of it rather quickly."<br>
+		"Do you have any romantic bone in your body?"
+	<</addinlineevent>>
+	<<addinlineevent "bloodmoonTourist3">>
+		You see a group gazing at the red moon in the distance. You catch a bit of their conversation.
+		<br><br>
+		"Oh, what the hell is that-"<br>
+		"Wow, that's amazing!"<br>
+		"Didn't expect this place to have anything pretty to look at beyond the people."<br>
+		"Don't look at it for too long, you're so drunk that you might lose your balance tilting your neck so far up."
+	<</addinlineevent>>
+	<<addinlineevent "bloodmoonTourist4">>
+		You see a couple gazing at the red moon in the distance. You catch a bit of their conversation.
+		<br><br>
+		"Look at that. See, I told you the brochure was right!"<br>
+		"Uh. Wow."<br>
+		"I don't know why you keep insisting that I'm always wrong-"<br>
+		"Oh, shut it."
+	<</addinlineevent>>
+<</widget>>
+
+<<widget "beach_bloodmoon">>
+	<<cleareventpool>>
+	<<bloodmoon_tourist_beachpark>>
+	<<runeventpool>>
 	<br><br>
 	<<destinationBeach "Next">><<endevent>><<set $eventskip to 1>><</destinationBeach>>
-<<else>>
-	A gust of wind blows in from the ocean, pleasantly caressing your skin.
-	<<lstress>><<stress -2>>
-	<br><br>
-	<<destinationBeach "Next">><<set $eventskip to 1>><</destinationBeach>>
-<</if>>
 <</widget>>
 
 <<widget "beachnight1">>
@@ -324,7 +366,16 @@
 		<<elseif $dangerevent lte 30>>
 			<<beachnight2>>
 		<<elseif $dangerevent lte 100>>
-			<<beachday4>>
+			<<cleareventpool>>
+			<<addinlineevent>>
+				<<beachday4>>
+			<</addinlineevent>>
+			<<if Weather.bloodMoon and !Weather.isOvercast>>
+				<<addinlineevent>>
+					<<beach_bloodmoon>>
+				<</addinlineevent>>
+			<</if>>
+			<<runeventpool>>
 		<</if>>
 	<<elseif $exposed gte 1>>
 		<<if $dangerevent lte 80>>

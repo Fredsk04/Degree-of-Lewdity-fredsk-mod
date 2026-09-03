@@ -1554,6 +1554,8 @@ sugarcube-2:
       name: bboy
     bBoy:
       name: bBoy
+    beach_bloodmoon:
+      name: beach_bloodmoon
     beach_cave_caught:
       name: beach_cave_caught
     beach_cave_end:
@@ -2075,6 +2077,8 @@ sugarcube-2:
       name: blindfoldintro
     blindfoldremove:
       name: blindfoldremove
+    bloodmoon_tourist_beachpark:
+      name: bloodmoon_tourist_beachpark
     body_size_text:
       description: |-
         Prints random appropriate description of pc's physique
