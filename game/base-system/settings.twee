@@ -700,9 +700,9 @@
 					<br>
 					<<if _namedNpcPreset is undefined>><<set _namedNpcPreset to "namedNpcDefaultGender">><</if>>
 					<label>All Male <<radiovar "_namedNpcPreset" "namedNpcAllMaleGender">><<namedNpcGenderApply "namedNpcAllMaleGender">><</radiovar>></label> |
-					<label><<print $passage is "Start" ? "Random Genders" : "Current Genders">> <<radiovar "_namedNpcPreset" "namedNpcDefaultGender">><<presets _namedNpcPreset "save">><</radiovar>></label> |
+					<label><<print $passage is "Start" ? "Random Genders" : "Current Genders">> <<radiovar "_namedNpcPreset" "namedNpcDefaultGender">><<namedNpcGenderApply "namedNpcDefaultGender">><</radiovar>></label> |
 					<label>All Female <<radiovar "_namedNpcPreset" "namedNpcAllFemaleGender">><<namedNpcGenderApply "namedNpcAllFemaleGender">><</radiovar>></label>
-					<div id="namedNpcGenderConfirm"></div>
+					<div id="namedNpcGenderConfirm"><<namedNpcGenderConfirm>></div>
 				</div>
 
 				<div class="settingsToggleItem">
@@ -2576,28 +2576,31 @@
 <</widget>>
 
 <<widget "namedNpcGenderApply">>
-	<<if $passage is "Start">>
+	<<if $passage is "Start" or _args[0] is "namedNpcDefaultGender">>
+		<<unset _namedNpcPendingGender>>
 		<<presets _args[0] "save">>
 	<<else>>
-		<<replace #namedNpcGenderConfirm>><<namedNpcGenderConfirm _args[0]>><</replace>>
+		<<set _namedNpcPendingGender to _args[0]>>
 	<</if>>
+	<<replace #namedNpcGenderConfirm>><<namedNpcGenderConfirm>><</replace>>
 <</widget>>
 
 <<widget "namedNpcGenderConfirm">>
-	<<set _confirmPreset to _args[0]>>
-	<<capture _confirmPreset>>
+	<<if _namedNpcPendingGender>>
 		<br>
-		<span class="red">This will turn every Named NPC <<= _confirmPreset is "namedNpcAllMaleGender" ? "male and give them all penises" : "female and give them all vaginas">>. Individual choices will be lost.</span>
+		<span class="red">This will turn every Named NPC <<= _namedNpcPendingGender is "namedNpcAllMaleGender" ? "male and give them all penises" : "female and give them all vaginas">>. Individual choices will be lost.</span>
 		<br>
 		<<button "Yes">>
-			<<presets _confirmPreset "save">>
+			<<presets _namedNpcPendingGender "save">>
+			<<unset _namedNpcPendingGender>>
 			<<replace #namedNpcGenderConfirm>><</replace>>
 		<</button>>
 		<<button "No">>
+			<<unset _namedNpcPendingGender>>
 			<<set _namedNpcPreset to "namedNpcDefaultGender">>
 			<<displaySettings "quickStart">>
 		<</button>>
-	<</capture>>
+	<</if>>
 <</widget>>
 
 <<widget "nnpcGenderSetByHand">>
