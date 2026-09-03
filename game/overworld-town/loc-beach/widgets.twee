@@ -194,7 +194,7 @@
 	<</addinlineevent>>
 <</widget>>
 
-<<widget "beachbloodmoon">>
+<<widget "beach_bloodmoon">>
 	<<cleareventpool>>
 	<<bloodmoon_tourist_beachpark>>
 	<<runeventpool>>
@@ -370,9 +370,9 @@
 			<<addinlineevent>>
 				<<beachday4>>
 			<</addinlineevent>>
-			<<if Weather.bloodMoon>>
+			<<if Weather.bloodMoon and !Weather.isOvercast>>
 				<<addinlineevent>>
-					<<beachbloodmoon>>
+					<<beach_bloodmoon>>
 				<</addinlineevent>>
 			<</if>>
 			<<runeventpool>>
