@@ -536,7 +536,7 @@ class NpcCombatMapper {
 	 * @returns {Partial<CompositeLayerSpec>}
 	 */
 	static getNpcSkinFilter(npc) {
-		return setup.colours.getSkinFilter(npc?.skinType === "ghost" ? "ghost" : "gyaru", npc?.skincolour ?? 70);
+		return setup.colours.getSkinFilter(npc.skinType === "ghost" ? "ghost" : "gyaru", npc.skincolour ?? 70);
 	}
 
 	/**

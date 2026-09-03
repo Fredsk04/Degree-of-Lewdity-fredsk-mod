@@ -3289,10 +3289,10 @@ window.wearingCondom = wearingCondom;
  * @returns {number} 0-100
  */
 function randomSkinTone() {
-	const min = Math.clamp(V.settings.skinToneMin ?? 0, 0, 100);
-	const max = Math.clamp(V.settings.skinToneMax ?? 100, 0, 100);
+	const min = Math.clamp(V.settings.skinToneMin, 0, 100);
+	const max = Math.clamp(V.settings.skinToneMax, 0, 100);
 	if (max <= min) return min;
-	const mean = Math.clamp(V.settings.skinToneMode ?? (min + max) / 2, min, max);
+	const mean = Math.clamp(V.settings.skinToneMode, min, max);
 	const roll = typeof V.rngOverride === "number" && V.debug === 1 ? V.rngOverride / 100 : random(0, 10000) / 10000;
 	const peak = (mean - min) / (max - min);
 	const tone = roll < peak ? min + Math.sqrt(roll * (max - min) * (mean - min)) : max - Math.sqrt((1 - roll) * (max - min) * (max - mean));

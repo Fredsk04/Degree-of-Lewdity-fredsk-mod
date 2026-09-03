@@ -283,8 +283,8 @@ setup.colours = {
 	 * CSS filter for an NPC's skin tone, used by icons rather than the canvas.
 	 */
 	getSkinToneCSSFilter(npc) {
-		if (npc?.skinType === "ghost") return setup.colours.getSkinCSSFilter("wraith", 0);
-		return setup.colours.getSkinCSSFilter("gyaru", npc?.skincolour ?? 70);
+		if (npc.skinType === "ghost") return setup.colours.getSkinCSSFilter("wraith", 0);
+		return setup.colours.getSkinCSSFilter("gyaru", npc.skincolour ?? 70);
 	},
 	onSkinToneRangeInput(el) {
 		const box = el.closest(".skinToneRange");

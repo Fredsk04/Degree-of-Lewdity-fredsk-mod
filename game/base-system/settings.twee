@@ -512,10 +512,10 @@
 	<<updatehistorycontrols>>
 	<<initnpcgender>>
 	<<if _namedNpcFemaleGenitals and _namedNpcFemaleGenitals isnot "random">>
-		<<assignNPCGenitalsByPronounCore "f" _namedNpcFemaleGenitals>>
+		<<assignNPCGenitalsByPronounCore "f" _namedNpcFemaleGenitals true>>
 	<</if>>
 	<<if _namedNpcMaleGenitals and _namedNpcMaleGenitals isnot "random">>
-		<<assignNPCGenitalsByPronounCore "m" _namedNpcMaleGenitals>>
+		<<assignNPCGenitalsByPronounCore "m" _namedNpcMaleGenitals true>>
 	<</if>>
 	<<updatePersistentNPCs>>
 	<<hirsuteHideCheck>>
@@ -696,12 +696,13 @@
 				</div>
 
 				<div class="settingsToggleItem">
-					<span class="gold">Named NPC Genders:</span> <mouse class="tooltip linkBlue">(?)<span>Individual Named NPC Genders/Genitals can be changed before starting the game or mid-game under Named NPC Settings</span></mouse>
+					<span class="gold">Named NPC Genders:</span> <mouse class="tooltip linkBlue">(?)<span>Sets the gender and genitals for every Named NPC. <span class='gold inline-colour'>Random Genders</span> have a chance of generating women with penises and men with vaginas, this can be changed under Custom Settings. <span class='blue inline-colour'>All Male</span> are generated with penises. <span class='pink inline-colour'>All Female</span> are generated with vaginas.<br><br>The genitals options override these default settings. Individual Named NPC Genders/Genitals can also be customized before starting the game or mid-game under Named NPC Settings.</span></mouse>
 					<br>
 					<<if _namedNpcPreset is undefined>><<set _namedNpcPreset to "namedNpcDefaultGender">><</if>>
-					<label>All Male <<radiovar "_namedNpcPreset" "namedNpcAllMaleGender">><<presets _namedNpcPreset "save">><</radiovar>></label> |
+					<label>All Male <<radiovar "_namedNpcPreset" "namedNpcAllMaleGender">><<namedNpcGenderApply "namedNpcAllMaleGender">><</radiovar>></label> |
 					<label><<print $passage is "Start" ? "Random Genders" : "Current Genders">> <<radiovar "_namedNpcPreset" "namedNpcDefaultGender">><<presets _namedNpcPreset "save">><</radiovar>></label> |
-					<label>All Female <<radiovar "_namedNpcPreset" "namedNpcAllFemaleGender">><<presets _namedNpcPreset "save">><</radiovar>></label>
+					<label>All Female <<radiovar "_namedNpcPreset" "namedNpcAllFemaleGender">><<namedNpcGenderApply "namedNpcAllFemaleGender">><</radiovar>></label>
+					<div id="namedNpcGenderConfirm"></div>
 				</div>
 
 				<div class="settingsToggleItem">
@@ -2574,6 +2575,36 @@
 	<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
 <</widget>>
 
+<<widget "namedNpcGenderApply">>
+	<<if $passage is "Start">>
+		<<presets _args[0] "save">>
+	<<else>>
+		<<replace #namedNpcGenderConfirm>><<namedNpcGenderConfirm _args[0]>><</replace>>
+	<</if>>
+<</widget>>
+
+<<widget "namedNpcGenderConfirm">>
+	<<set _confirmPreset to _args[0]>>
+	<<capture _confirmPreset>>
+		<br>
+		<span class="red">This will turn every Named NPC <<= _confirmPreset is "namedNpcAllMaleGender" ? "male and give them all penises" : "female and give them all vaginas">>. Individual choices will be lost.</span>
+		<br>
+		<<button "Yes">>
+			<<presets _confirmPreset "save">>
+			<<replace #namedNpcGenderConfirm>><</replace>>
+		<</button>>
+		<<button "No">>
+			<<set _namedNpcPreset to "namedNpcDefaultGender">>
+			<<displaySettings "quickStart">>
+		<</button>>
+	<</capture>>
+<</widget>>
+
+<<widget "nnpcGenderSetByHand">>
+	<<set _nnpcGenderByHand to _nnpcGenderByHand ?? []>>
+	<<run _nnpcGenderByHand.includes(_args[0]) || _nnpcGenderByHand.push(_args[0])>>
+<</widget>>
+
 <<widget "assignNPCGenitalsByPronoun">>
 	<<assignNPCGenitalsByPronounCore _args[0] _args[1]>>
 	<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
@@ -2583,7 +2614,7 @@
 	<<set $_pronounFilter to _args[0]>>
 	<<set $_value to _args[1]>>
 	<<for $_i to 0; $_i lt $NPCName.length; $_i++>>
-		<<if $NPCName[$_i].pronoun is $_pronounFilter and !getActivePregnancies($NPCName[$_i].nam).length>>
+		<<if $NPCName[$_i].pronoun is $_pronounFilter and !getActivePregnancies($NPCName[$_i].nam).length and !(_args[2] and (_nnpcGenderByHand ?? []).includes($_i))>>
 			<<set $NPCName[$_i].gender to $_value>>
 		<</if>>
 	<</for>>
@@ -2708,9 +2739,9 @@
 			<span class="gold">Genitals:</span>
 			<br>
 			<span data-target="npcname-pregnancy" data-disabledif="getActivePregnancies(V.NPCName[T.npcId].nam).length">
-				<label><<radiobutton "$NPCName[_npcId].gender" "f" autocheck>> Vagina</label> |
-				<label><<radiobutton "$NPCName[_npcId].gender" "m" autocheck>> Penis</label>
-				<<if $debug is 1>>| <label><<radiobutton "$NPCName[_npcId].gender" "h" autocheck>> Both</label><</if>>
+				<label><<radiovar "$NPCName[_npcId].gender" "f">><<nnpcGenderSetByHand _npcId>><</radiovar>> Vagina</label> |
+				<label><<radiovar "$NPCName[_npcId].gender" "m">><<nnpcGenderSetByHand _npcId>><</radiovar>> Penis</label>
+				<<if $debug is 1>>| <label><<radiovar "$NPCName[_npcId].gender" "h">><<nnpcGenderSetByHand _npcId>><</radiovar>> Both</label><</if>>
 			</span>
 		</div>
 		<div class="settingsToggleItem">
@@ -3058,7 +3089,7 @@
 		<<else>>
 			<span class="small-description">Randomised when the game starts.</span>
 			<<link "Set tone">>
-				<<set $NPCName[_npcId].skincolour to Math.clamp($settings.skinToneMode ?? 50, 0, 100)>>
+				<<set $NPCName[_npcId].skincolour to Math.clamp($settings.skinToneMode, 0, 100)>>
 				<<displaySettings "npcSettings">>
 			<</link>>
 		<</if>>
