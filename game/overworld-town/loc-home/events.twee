@@ -2018,11 +2018,11 @@ You can't help but feel bad for <<him>>.
 <<npc Bailey>>
 <<dancedifficulty 200 800 true>>
 <<if $danceSuccess>>
-    <span class="green">You edge carefully out of Bailey's path, keeping close to the wall as <<he>> passes.</span> <<He>> glances at you in passing, saying nothing. <<lstress>><<stress -6>>
+<span class="green">You edge carefully out of Bailey's path,</span> keeping close to the wall as <<he>> passes. <<He>> glances at you in passing, saying nothing. <<lstress>><<stress -6>>
 <<else>>
-    <span class="red">You try to sidestep, but misjudge which way <<hes>> heading, and end up stumbling almost straight into <<his>> arms.</span>
-    <br><br>
-    <<he>> shoves you aside without a second glance. "Enough with the games."<<pain 1>><<gpain>>
+You try to sidestep, <span class="red">but misjudge which way <<hes>> heading</span>, bumping hard into <<his>> shoulder and stepping squarely on <<his>> foot.
+<br><br>
+<<He>> winces and stumbles back, managing to balance the supplies before using a free hand to roughly yank you aside. "Enough with the games."<<pain 1>><<gpain>>
 <</if>>
 <br><br>
 <<link [[Next|Orphanage]]>><<endevent>><</link>>
@@ -2031,14 +2031,14 @@ You can't help but feel bad for <<him>>.
 :: Home Bailey Shove Stand
 <<npc Bailey>>
 <<if $speech_attitude is "meek">>
-    You hold your ground, expecting Bailey to go around you. 
+You hold your ground, hoping Bailey will go around you.
 <<elseif $speech_attitude is "bratty">>
-    You stay right where you are, refusing to step aside.
+You stay right where you are, refusing to step aside.
 <<else>>
-    You freeze in place, caught off guard before you can even react.
+You freeze in place, caught off guard before you can even react.
 <</if>>
 <br><br>
-<<He>> doesn't so much as break stride — an elbow catches you hard as <<he>> passes, shoving you off balance."Enough with the games."<<pain 1>><<gpain>>
+<<He>> doesn't so much as break stride. <<His>> elbow catches you hard as <<he>> passes, shoving you off balance. "Enough with the games."<<pain 1>><<gpain>>
 <br><br>
 <<link [[Next|Orphanage]]>><<endevent>><</link>>
 <br>
