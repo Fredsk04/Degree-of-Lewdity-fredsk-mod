@@ -310,9 +310,7 @@
 		<<set $_plant to setup.foodstuff[_plantType]>>
 		<<set $_name to $_plant.tending.seed_name ? $_plant.tending.seed_name : $_plant.plural>>
 		<<capture _passTime _plantbed _plantType>>
-			<<if $options.images is 1>>
-				<<foodstufficon _plantType>>
-			<</if>>
+			<<foodstufficon _plantType>>
 			<<link "Plant $_name ($_timeString)" $passage>><<pass _passTime>><<run plantSeedsInPlot(_plantbed, _plantType)>><</link>>
 		<</capture>>
 		<<if !$settings.blindStatsEnabled>>
@@ -333,9 +331,7 @@
 			<<tending_season_notice _plantType>>
 		<<else>>
 			<<set $_name to $_plant.tending.seed_name ? $_plant.tending.seed_name : $_plant.plural>>
-			<<if $options.images is 1>>
-				<<foodstufficon _plantType>>
-			<</if>>
+			<<foodstufficon _plantType>>
 			<span class="blue"><<print $_name.toLocaleUpperFirst()>> only grow<<if $_plant.tending.seed_name>>s<</if>> in <<print $_plant.tending.planting_bed>>.</span>
 		<</if>>
 		<br>

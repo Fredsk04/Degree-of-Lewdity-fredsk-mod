@@ -520,10 +520,11 @@
 		<<case "remy">><<icon "estate.png">>
 		<<case "remy cottage">><<icon "remy-cottage.png">>
 		<<case "search">>
-			<<switch Time.season>>
-				<<case "winter">><<icon "moor-search-winter.png">>
-				<<default>><<icon "moor-search.png">>
-			<</switch>>
+			<<if Time.season is "winter">>
+				<<icon "moor-search-winter.png">>
+			<<else>>
+				<<icon "moor-search.png">>
+			<</if>>
 		<<default>><<icon "moor.png">>
 	<</switch>>
 <</widget>>
@@ -632,10 +633,11 @@
 		<<case "snare_lurker">><<icon "bird-tower/snare-lurker.gif">>
 		<<case "sing">><<icon "sing.png">>
 		<<case "tower">>
-			<<switch Time.season>>
-				<<case "winter">><<icon "bird-tower/tower-winter.png">>
-				<<default>><<icon "bird-tower/tower.png">>
-			<</switch>>
+			<<if Time.season is "winter">>
+				<<icon "bird-tower/tower-winter.png">>
+			<<else>>
+				<<icon "bird-tower/tower.png">>
+			<</if>>
 		<<case "tools">><<icon "bird-tower/toolbox.png">>
 		<<case "pot">><<icon "bird-tower/cooking-pot.png">>
 		<<case "pot_cook">>
