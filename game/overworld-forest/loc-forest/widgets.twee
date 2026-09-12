@@ -3162,16 +3162,15 @@
 
 /* TODO: Forest Travel Icons */
 <<widget "forestTravelIcon">>
-	<<if $forest lte 0>>
-		<<set _depth to "outskirts">>
-	<<elseif $forest lte 20>>
-		<<set _depth to "sparse">>
+	<<if _args[0] is "town">>
+		<<if $forest lte 50>>
+			<<icon "forest-outskirts.png">>
+		<<else>>
+			<<icon "forest-nature.png">>
+		<</if>>
 	<<elseif $forest lte 50>>
-		<<set _depth to "nature">>
-	<<elseif $forest lte 99>>
-		<<set _depth to "canopy">>
+		<<icon "forest-nature.png">>
 	<<else>>
-		<<set _depth to "asylum">>
+		<<icon "town-asylum.png">>
 	<</if>>
-	<<icon `_args[0] + "-" + _depth + ".png"`>>
 <</widget>>
