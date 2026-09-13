@@ -3166,7 +3166,7 @@
 		<<if $forest lte 50>>
 			<<icon "forest-outskirts.png">>
 		<<else>>
-			<<icon "forest-nature.png">>
+			<<icon "town-canopy.png">>
 		<</if>>
 	<<elseif $forest lte 50>>
 		<<icon "forest-nature.png">>
