@@ -831,7 +831,7 @@ You enter the changing room, and think about how you would like to dress for the
 <<effects>>
 <<if $enemyhealth lte 0>>
 	You make your assailants practise a much more painful type of yoga as you lay them all low.
-	<<if $danceStudio.nudeYoga>>
+	<<if !$danceStudio.nudeYoga>>
 		<<clotheson>>
 	<</if>>
 	<<endcombat>>
@@ -843,7 +843,7 @@ You enter the changing room, and think about how you would like to dress for the
 	<br>
 <<elseif $enemyarousal gte $enemyarousalmax>>
 	<<ejaculation>>
-	<<if $danceStudio.nudeYoga>>
+	<<if !$danceStudio.nudeYoga>>
 		<<clotheson>>
 	<</if>>
 	<<endcombat>>
@@ -854,7 +854,7 @@ You enter the changing room, and think about how you would like to dress for the
 	<<link [[Next|Yoga Classes Start 2]]>><</link>>
 	<br>
 <<else>>
-	<<if $danceStudio.nudeYoga>>
+	<<if !$danceStudio.nudeYoga>>
 		<<clotheson>>
 	<</if>>
 	<<endcombat>>
