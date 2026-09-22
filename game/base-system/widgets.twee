@@ -3257,6 +3257,7 @@
 	<<silently>>
 		<<set _npcData = _args[0]>>
 		<<set _npcOverrides = _args[1] || {}>>
+		<<set _isNpcRelationBoxCollapsed = V.collapsedRelationBoxes.includes(_npcData.nam)>>
 
 		<<script>>
 
@@ -3359,12 +3360,13 @@
 		<<if (_npcData.nam is ("Ivory Wraith") or ($wraith.mimic is _npcData.nam and $wraith.revealed))>>
 			<<rngWraithSocial>>
 			<<if _npcData.nam is ("Ivory Wraith") and ($wraith.mimic is "" and (_wraithEventSocial or $wraith.type)) and $wraithIntro>>
-				<div class="relation-box">
-					<div class="relation-top-line">
+				<div @class="'relation-box' + (_isNpcRelationBoxCollapsed ? ' is-collapsed' : '')" @data-npc="_npcData.nam">
+					<div class="relation-top-line" onclick="toggleRelationCollapse(this)">
 						<span class="relation-name">
 							_npcData.nam
 							<small class="relation-title black"><i>The _wraithTitle</i></small>
 						</span>
+						<span class="secondary-relation-collapse-arrow">▾</span>
 					</div>
 					<div class="relation-description">
 						<<if $options.images is 1 and (_rngWraithFace is 1 or $possessed)>>
@@ -3380,10 +3382,11 @@
 							<</if>>
 						<</for>>
 					</div>
+					<<relation-box-collapsed _npcData _npcOverrides>>
 				</div>
 			<<elseif $wraithIntro and $wraith.mimic is _npcData.nam and $wraith.revealed and _npcOverrides and _npcOverrides.important>>
-				<div class="relation-box">
-					<div class="relation-top-line">
+				<div @class="'relation-box' + (_isNpcRelationBoxCollapsed ? ' is-collapsed' : '')" @data-npc="_npcData.nam">
+					<div class="relation-top-line" onclick="toggleRelationCollapse(this)">
 						<span class="relation-name">
 							_npcData.nam?
 							<small class="relation-title black"><i>The _wraithTitle</i></small>
@@ -3391,6 +3394,7 @@
 						<<if _loveInterest>>
 							<img class="love-interest-icon" src="img/ui/love-interest.png" alt="Love Interest" title="Love Interest"/>
 						<</if>>
+						<span class="primary-relation-collapse-arrow">▾</span>
 					</div>
 					<div class="relation-description">
 						<<set _rngWraithLineChance to 1>>
@@ -3408,13 +3412,14 @@
 							<div class="relation-stat-block"></div>
 						<</for>>
 					</div>
+					<<relation-box-collapsed _npcData _npcOverrides>>
 				</div>
 			<<else>>
 			/* Do not display anything */
 			<</if>>
 		<<elseif _npcOverrides and _npcOverrides.important>>
-			<div class="relation-box">
-				<div class="relation-top-line">
+			<div @class="'relation-box' + (_isNpcRelationBoxCollapsed ? ' is-collapsed' : '')" @data-npc="_npcData.nam">
+				<div class="relation-top-line" onclick="toggleRelationCollapse(this)">
 					<span class="relation-name">
 						_npcData.nam
 						<small class="relation-title black"><i>The _npcData.title</i></small>
@@ -3422,6 +3427,7 @@
 					<<if _loveInterest>>
 						<img class="love-interest-icon" src="img/ui/love-interest.png" alt="Love Interest" title="Love Interest"/>
 					<</if>>
+					<span class="primary-relation-collapse-arrow">▾</span>
 				</div>
 				<div class="relation-description">
 					<<npcrelationship _npcData.nam>>
@@ -3441,14 +3447,16 @@
 						<div class="relation-stat-block"></div>
 					<</for>>
 				</div>
+				<<relation-box-collapsed _npcData _npcOverrides>>
 			</div>
 		<<else>>
-			<div class="relation-box">
-				<div class="relation-top-line">
+			<div @class="'relation-box' + (_isNpcRelationBoxCollapsed ? ' is-collapsed' : '')" @data-npc="_npcData.nam">
+				<div class="relation-top-line" onclick="toggleRelationCollapse(this)">
 					<span class="relation-name">
 						_npcData.nam
 						<small class="relation-title black"><i>The _npcData.title</i></small>
 					</span>
+					<span class="secondary-relation-collapse-arrow">▾</span>
 				</div>
 				<div class="relation-description">
 					<<npcrelationship _npcData.nam>>
@@ -3460,9 +3468,152 @@
 						<</if>>
 					<</for>>
 				</div>
+				<<relation-box-collapsed _npcData _npcOverrides>>
 			</div>
 		<</if>>
 	<</if>>
+<</widget>>
+
+<<widget "relation-box-collapsed">>
+	<<silently>>
+		<<set _npcData = _args[0]>>
+		<<set _npcOverrides = _args[1] || {}>>
+
+		<<script>>
+			T.checkRequirements = function (stat) {
+				let statOverrides = T.npcOverrides[stat];
+
+				if(statOverrides)
+					return !statOverrides.hasOwnProperty("requirements") || statOverrides.requirements;
+				else
+					return true;
+			};
+
+			T.isLoveInterest = false;
+			if (V.loveInterest) {
+				if (V.loveInterest.primary == T.npcData.nam) {
+					T.isLoveInterest = true;
+				} else if (V.loveInterest.secondary == T.npcData.nam) {
+					T.isLoveInterest = true;
+				} else if (V.loveInterest.tertiary == T.npcData.nam) {
+					T.isLoveInterest = true;
+				}
+			}
+
+			let statDefaults = {
+				"love" : {
+					name : setup.loveAlias[T.npcData.nam](),
+					value : T.npcData.love,
+					activeIcon : 'img/ui/sym-love.png',
+					inactiveIcon: 'img/ui/sym-love-empty.png',
+					color: 'red'
+				},
+				"lust" : {
+					name : "Lust",
+					value : T.npcData.lust,
+					iconOrientation : 'vertical',
+					activeIcon : 'img/ui/sym-lust.png',
+					inactiveIcon : 'img/ui/sym-lust-empty.png',
+					color: 'pink'
+				},
+				"dom" : {
+					name : "Dominance",
+					value : T.npcData.dom,
+					activeIcon : "img/ui/sym-dominance.png",
+					color: 'purple'
+				},
+				"trauma" : {
+					name : "Trauma",
+					value : T.npcData.trauma,
+					activeIcon : "img/ui/sym-trauma.png",
+					color: 'teal'
+				},
+				"rage" : {
+					name : "Rage",
+					value : T.npcData.rage,
+					activeIcon : "img/ui/sym-rage.png",
+					color: 'gold'
+				},
+				"purity" : {
+					name: "Purity",
+					value: T.npcData.purity,
+					activeIcon: (T.npcData.virginity.vaginal == false || T.npcData.virginity.penile == false ? "img/ui/tf-fallen-angel.png" : "img/ui/tf-angel.png"),
+					color: 'white'
+				},
+				"corruption" : {
+					name: "Corruption",
+					value: T.npcData.corruption,
+					iconOrientation : 'horizontal-inverted',
+					activeIcon: "img/ui/tf-demon.png",
+					color: 'purple'
+				},
+				"harmony" : {
+					name: "Harmony",
+					value: V.wolfpackharmony,
+					iconOrientation : 'vertical',
+					activeIcon: "img/ui/sym-harmony.png",
+					color: 'purple'
+				},
+				"ferocity" : {
+					name: "ferocity",
+					value: V.wolfpackferocity,
+					iconOrientation : 'vertical',
+					activeIcon: "img/ui/sym-ferocity.png",
+					color: 'purple'
+				}
+			};
+
+			T.getStatConfig = function(stat) {
+				return Object.assign({}, statDefaults[stat], T.npcOverrides[stat]);
+			};
+
+			T.importantNpcStats = ["love", "lust", "dom", "trauma", "rage", "purity", "corruption", "harmony", "ferocity"];
+			T.otherNpcStats = ["love", "lust"];
+
+			let npcStats;
+			T.collapsedStatSlots = 4;
+			if (T.npcOverrides.important) {
+				if (T.npcData.nam === "Black Wolf") {
+					npcStats = T.importantNpcStats.slice(0, T.importantNpcStats.length);
+				} else {
+					npcStats = T.importantNpcStats.slice(0, T.importantNpcStats.length - 2);
+				}
+			} else {
+				npcStats = T.otherNpcStats;
+				T.collapsedStatSlots = 2;
+			}
+
+			T.collapsedVisibleStats = npcStats
+				.filter(function(k) { return T.npcData[k] > 0 && T.checkRequirements(k); })
+				.map(function(k) {
+					let config = T.getStatConfig(k);
+					let min = config.minValue || 0;
+					let max = config.maxValue || 100;
+					let icon = config.activeIcon;
+					if (k === "love" && T.isLoveInterest) icon = "img/ui/love-interest.png";
+					return {
+						activeIcon : icon,
+						progress : Math.clamp(Math.round(100*((config.value - min) / (max - min))), 0, 100)
+					};
+				})
+				.slice(0, T.collapsedStatSlots);
+		<</script>>
+	<</silently>>
+	<div class="relation-box-collapsed" onclick="toggleRelationCollapse(this)">
+		<span class="relation-box-collapsed-name">_npcData.nam</span>
+		<span class="relation-box-collapsed-stats">
+			<<for _ci = 0; _ci lt _collapsedStatSlots; _ci++>>
+				<<if _ci lt _collapsedVisibleStats.length>>
+					<span class="relation-box-collapsed-icon-pair">
+						<<if $options.images>><img class="relation-box-collapsed-icon" @src="_collapsedVisibleStats[_ci].activeIcon"><</if>>
+						<span>_collapsedVisibleStats[_ci].progress</span>
+					</span>
+				<<else>>
+					<span class="relation-box-collapsed-icon-pair"></span>
+				<</if>>
+			<</for>>
+		</span>
+	</div>
 <</widget>>
 
 <<widget "relation-box-stat">>
