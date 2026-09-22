@@ -631,8 +631,8 @@ function basicHypnoCss() {
 }
 window.basicHypnoCss = basicHypnoCss;
 
-function toggleRelationCollapse(el) {
-	const box = el.closest(".relation-box");
+function toggleRelationCollapse(element) {
+	const box = element.closest(".relation-box");
 	const npcName = box.dataset.npc;
 	const idx = V.collapsedRelationBoxes.indexOf(npcName);
 	if (idx >= 0) {

@@ -3402,7 +3402,7 @@
 					</div>
 					<div @class="'relation-stat-list' + ($options.images ? '' : ' no-images')">
 						<<set $_statCount to 0>>
-						<<for _j = 0; _j lt _importantNpcStats.length-2; _j++>>
+						<<for _j = 0; _j lt _importantNpcStats.length; _j++>>
 							<<if _npcData[_importantNpcStats[_j]] gt 0 and _checkRequirements(_importantNpcStats[_j])>>
 								<<set $_statCount++>>
 								<<relation-box-stat _getStatConfig(_importantNpcStats[_j]) true>>
@@ -3434,10 +3434,7 @@
 				</div>
 				<div @class="'relation-stat-list' + ($options.images ? '' : ' no-images')">
 					<<set $_statCount to 0>>
-					<<if _importantNPCs[_k].nam is "Black Wolf">><<set _npcStats to _importantNpcStats.length>>
-						<<else>><<set _npcStats to _importantNpcStats.length-2>>
-					<</if>>
-					<<for _j = 0; _j lt _npcStats; _j++>>
+					<<for _j = 0; _j lt _importantNpcStats.length; _j++>>
 						<<if _npcData[_importantNpcStats[_j]] gt 0 and _checkRequirements(_importantNpcStats[_j])>>
 							<<set $_statCount++>>
 							<<relation-box-stat _getStatConfig(_importantNpcStats[_j]) true>>
@@ -3480,104 +3477,10 @@
 		<<set _npcOverrides = _args[1] || {}>>
 
 		<<script>>
-			T.checkRequirements = function (stat) {
-				let statOverrides = T.npcOverrides[stat];
-
-				if(statOverrides)
-					return !statOverrides.hasOwnProperty("requirements") || statOverrides.requirements;
-				else
-					return true;
-			};
-
-			T.isLoveInterest = false;
-			if (V.loveInterest) {
-				if (V.loveInterest.primary == T.npcData.nam) {
-					T.isLoveInterest = true;
-				} else if (V.loveInterest.secondary == T.npcData.nam) {
-					T.isLoveInterest = true;
-				} else if (V.loveInterest.tertiary == T.npcData.nam) {
-					T.isLoveInterest = true;
-				}
-			}
-
-			let statDefaults = {
-				"love" : {
-					name : setup.loveAlias[T.npcData.nam](),
-					value : T.npcData.love,
-					activeIcon : 'img/ui/sym-love.png',
-					inactiveIcon: 'img/ui/sym-love-empty.png',
-					color: 'red'
-				},
-				"lust" : {
-					name : "Lust",
-					value : T.npcData.lust,
-					iconOrientation : 'vertical',
-					activeIcon : 'img/ui/sym-lust.png',
-					inactiveIcon : 'img/ui/sym-lust-empty.png',
-					color: 'pink'
-				},
-				"dom" : {
-					name : "Dominance",
-					value : T.npcData.dom,
-					activeIcon : "img/ui/sym-dominance.png",
-					color: 'purple'
-				},
-				"trauma" : {
-					name : "Trauma",
-					value : T.npcData.trauma,
-					activeIcon : "img/ui/sym-trauma.png",
-					color: 'teal'
-				},
-				"rage" : {
-					name : "Rage",
-					value : T.npcData.rage,
-					activeIcon : "img/ui/sym-rage.png",
-					color: 'gold'
-				},
-				"purity" : {
-					name: "Purity",
-					value: T.npcData.purity,
-					activeIcon: (T.npcData.virginity.vaginal == false || T.npcData.virginity.penile == false ? "img/ui/tf-fallen-angel.png" : "img/ui/tf-angel.png"),
-					color: 'white'
-				},
-				"corruption" : {
-					name: "Corruption",
-					value: T.npcData.corruption,
-					iconOrientation : 'horizontal-inverted',
-					activeIcon: "img/ui/tf-demon.png",
-					color: 'purple'
-				},
-				"harmony" : {
-					name: "Harmony",
-					value: V.wolfpackharmony,
-					iconOrientation : 'vertical',
-					activeIcon: "img/ui/sym-harmony.png",
-					color: 'purple'
-				},
-				"ferocity" : {
-					name: "ferocity",
-					value: V.wolfpackferocity,
-					iconOrientation : 'vertical',
-					activeIcon: "img/ui/sym-ferocity.png",
-					color: 'purple'
-				}
-			};
-
-			T.getStatConfig = function(stat) {
-				return Object.assign({}, statDefaults[stat], T.npcOverrides[stat]);
-			};
-
-			T.importantNpcStats = ["love", "lust", "dom", "trauma", "rage", "purity", "corruption", "harmony", "ferocity"];
-			T.otherNpcStats = ["love", "lust"];
-
 			let npcStats;
-			T.collapsedStatSlots = 4;
 			if (T.npcOverrides.important) {
-				if (T.npcData.nam === "Black Wolf") {
-					npcStats = T.importantNpcStats.slice(0, T.importantNpcStats.length);
-				} else {
-					npcStats = T.importantNpcStats.slice(0, T.importantNpcStats.length - 2);
-				}
+				npcStats = T.importantNpcStats;
+				T.collapsedStatSlots = 4;
 			} else {
 				npcStats = T.otherNpcStats;
 				T.collapsedStatSlots = 2;
@@ -3590,7 +3493,7 @@
 					let min = config.minValue || 0;
 					let max = config.maxValue || 100;
 					let icon = config.activeIcon;
-					if (k === "love" && T.isLoveInterest) icon = "img/ui/love-interest.png";
+					if (k === "love" && T.loveInterest) icon = "img/ui/love-interest.png";
 					return {
 						activeIcon : icon,
 						progress : Math.clamp(Math.round(100*((config.value - min) / (max - min))), 0, 100)
