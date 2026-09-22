@@ -7561,6 +7561,16 @@
 		<</switch>>
 	<</if>>
 
+	/*0.5.12.13 */
+	<<if $wrenHeist is false and $wrenHeistMonthly is undefined>>
+		<<unset $wrenHeist>>
+	<</if>>
+
+	<<if $tfFIX is undefined or $tfFIX lte 9>>
+		<<if $transformationParts.fallenAngel.wings is "classicfallenplus">><<set $transformationParts.fallenAngel.wings to "classic-fallenplus">><</if>>
+	<</if>>
+	<<set $tfFIX to 10>>
+
 	<<if $collapsedRelationBoxes is undefined>>
 		<<set $collapsedRelationBoxes to []>>
 	<</if>>
