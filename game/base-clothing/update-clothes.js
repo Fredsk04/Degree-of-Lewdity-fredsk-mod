@@ -658,6 +658,7 @@ function wardrobesUpdate() {
 		/* beach */
 		V.wardrobes.changingRoom.name = "Beach changing room";
 		V.wardrobes.changingRoom.unlocked = true;
+		V.wardrobes.changingRoom.locationRequirement.push("beach");
 		/* eden's */
 		V.wardrobes.edensCabin.name = "Eden's Cabin";
 		V.wardrobes.edensCabin.isolated = true;
@@ -819,6 +820,9 @@ function wardrobesUpdate() {
 	if (V.objectVersion.wardrobes < 18) {
 		V.wardrobes.temple.isolated = true;
 		V.wardrobes.temple.shopSend = true;
+	}
+	if (V.objectVersion.wardrobes < 20) {
+		V.wardrobes.changingRoom.locationRequirement.pushUnique("beach");
 	}
 }
 DefineMacro("wardrobesUpdate", wardrobesUpdate);
