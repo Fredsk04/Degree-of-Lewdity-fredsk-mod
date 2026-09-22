@@ -2790,19 +2790,19 @@
 			<br>
 			<<if $NPCName[_npcId].nam is "Black Wolf">>/*disable skin colour toggle when player has BW set to 'always a beast'*/
 				<span data-target="blackwolfmonster" data-disabledif="V.blackwolfmonster===0">
-				<<npcSkinTone _npcId>>
+				<<npcSkinTone>>
 				</span>
 			<<elseif $NPCName[_npcId].nam is "Great Hawk">>/*disable skin colour toggle when player has GH set to 'always a beast'*/
 				<span data-target="greathawkmonster" data-disabledif="V.greathawkmonster===0">
-				<<npcSkinTone _npcId>>
+				<<npcSkinTone>>
 				</span>
 			<<elseif $NPCName[_npcId].nam is "Night Monster">>/*disable skin colour toggle when player has NM set to 'always a beast'*/
 				<span data-target="nightmonstermonster" data-disabledif="V.nightmonstermonster===0">
-				<<npcSkinTone _npcId>>
+				<<npcSkinTone>>
 				</span>
 			<<else>>
 				<span data-target="npcname-npcidskincolour" data-disabledif="V.NPCName[T.npcId].skinType==='ghost'">
-				<<npcSkinTone _npcId>>
+				<<npcSkinTone>>
 				</span>
 			<</if>>
 		</div>
@@ -3071,26 +3071,23 @@
 <</widget>>
 
 <<widget "npcSkinTone">>
-	<<set _npcId to _args[0]>>
-	<<capture _npcId>>
-		<<if $NPCName[_npcId].skinType is "ghost">>
-			<span class="small-description">Ghostly pale.</span>
-		<<elseif $NPCName[_npcId].skincolour isnot undefined>>
-			<<numberslider "$NPCName[_npcId].skincolour" $NPCName[_npcId].skincolour 0 100 1 {
-				value: v => setup.colours.getSkinToneSwatch(v),
-			}>>
-			<<link "Randomise">>
-				<<initnpcskinsingle _npcId "skincolour">>
-				<<displaySettings "npcSettings">>
-			<</link>>
-		<<else>>
-			<span class="small-description">Randomised when the game starts.</span>
-			<<link "Set tone">>
-				<<set $NPCName[_npcId].skincolour to Math.clamp($settings.skinToneMode, 0, 100)>>
-				<<displaySettings "npcSettings">>
-			<</link>>
-		<</if>>
-	<</capture>>
+	<<if $NPCName[_npcId].skinType is "ghost">>
+		<span class="small-description">Ghostly pale.</span>
+	<<elseif $NPCName[_npcId].skincolour isnot undefined>>
+		<<numberslider "$NPCName[_npcId].skincolour" $NPCName[_npcId].skincolour 0 100 1 {
+			value: v => setup.colours.getSkinToneSwatch(v),
+		}>>
+		<<link "Randomise">>
+			<<initnpcskinsingle _npcId "skincolour">>
+			<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
+		<</link>>
+	<<else>>
+		<span class="small-description">Randomised when the game starts.</span>
+		<<link "Set tone">>
+			<<set $NPCName[_npcId].skincolour to Math.clamp($settings.skinToneMode, 0, 100)>>
+			<<replace #npcSettingsMenu>><<npcSettingsMenu>><</replace>>
+		<</link>>
+	<</if>>
 <</widget>>
 
 :: Settings [exitCheckBypass]
