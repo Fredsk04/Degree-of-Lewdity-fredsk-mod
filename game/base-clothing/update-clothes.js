@@ -692,6 +692,7 @@ function wardrobesUpdate() {
 		V.wardrobes.schoolBoys.unlocked = true;
 		V.wardrobes.schoolBoys.under_lower.push(clone(setup.clothes.under_lower[7]));
 		V.wardrobes.schoolBoys.under_lower.last().colour = "blue";
+		V.wardrobes.schoolGirls.locationRequirement.push("pool");
 		/* school pool girls */
 		V.wardrobes.schoolGirls.name = "Schools girl's locker";
 		V.wardrobes.schoolGirls.unlocked = true;
@@ -699,6 +700,7 @@ function wardrobesUpdate() {
 		V.wardrobes.schoolGirls.under_lower.last().colour = "blue";
 		V.wardrobes.schoolGirls.under_upper.push(clone(setup.clothes.under_upper[2]));
 		V.wardrobes.schoolGirls.under_upper.last().colour = "blue";
+		V.wardrobes.schoolBoys.locationRequirement.push("pool");
 		/* prison */
 		V.wardrobes.prison.name = "Prison locker";
 		V.wardrobes.prison.transfer = false;
@@ -823,6 +825,8 @@ function wardrobesUpdate() {
 	}
 	if (V.objectVersion.wardrobes < 20) {
 		V.wardrobes.changingRoom.locationRequirement.pushUnique("beach");
+		V.wardrobes.schoolGirls.locationRequirement.pushUnique("pool");
+		V.wardrobes.schoolBoys.locationRequirement.pushUnique("pool");
 	}
 }
 DefineMacro("wardrobesUpdate", wardrobesUpdate);
