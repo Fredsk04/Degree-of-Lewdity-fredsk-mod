@@ -493,6 +493,7 @@ module.exports = {
 					"DonorSpecies",
 					"ChildSpecies",
 					"SpeechLine",
+					"SpeechSpeaker",
 				],
 			},
 		],
