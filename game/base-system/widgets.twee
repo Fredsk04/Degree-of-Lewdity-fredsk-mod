@@ -3338,9 +3338,7 @@
 			};
 
 			T.getStatConfig = function(stat) {
-				let baseConfig = statDefaults[stat] || {};
-
-				return Object.assign({}, baseConfig, T.npcOverrides[stat]);
+				return Object.assign({}, statDefaults[stat], T.npcOverrides[stat]);
 			};
 			if(V.loveInterest){
 				/* Check if this is a main love interest */
@@ -3474,7 +3472,7 @@
 <<widget "relation-box-collapsed">>
 	<<silently>>
 		<<set _npcData = _args[0]>>
-		<<set _npcOverrides = _args[1] || {}>>
+		<<set _npcOverrides = _args[1]>>
 
 		<<script>>
 			let npcStats;
@@ -3487,13 +3485,13 @@
 			}
 
 			T.collapsedVisibleStats = npcStats
-				.filter(function(k) { return T.npcData[k] > 0 && T.checkRequirements(k); })
-				.map(function(k) {
-					let config = T.getStatConfig(k);
+				.filter(function(stat) { return T.npcData[stat] > 0 && T.checkRequirements(stat); })
+				.map(function(stat) {
+					let config = T.getStatConfig(stat);
 					let min = config.minValue || 0;
 					let max = config.maxValue || 100;
 					let icon = config.activeIcon;
-					if (k === "love" && T.loveInterest) icon = "img/ui/love-interest.png";
+					if (stat === "love" && T.loveInterest) icon = "img/ui/love-interest.png";
 					return {
 						activeIcon : icon,
 						progress : Math.clamp(Math.round(100*((config.value - min) / (max - min))), 0, 100)
