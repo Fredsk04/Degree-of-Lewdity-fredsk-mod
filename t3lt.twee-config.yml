@@ -6353,9 +6353,15 @@ sugarcube-2:
       name: forestShop-main
     forestShopLeave:
       name: forestShopLeave
+    forestShortcuts:
+      name: forestShortcuts
     forestspider:
       name: forestspider
       tags: ["unused"]
+    forestTravel:
+      name: forestTravel
+    forestTravelIcon:
+      name: forestTravelIcon
     formatList:
       name: formatList
       tags: ["unused"]
@@ -11887,6 +11893,12 @@ sugarcube-2:
       name: moor_hunt
     moor_hunt_start:
       name: moor_hunt_start
+    moorShortcuts:
+      name: moorShortcuts
+    moorTravel:
+      name: moorTravel
+    moorTravelIcon:
+      name: moorTravelIcon
     morgancaught:
       name: morgancaught
     morganhunt:
@@ -17410,6 +17422,8 @@ sugarcube-2:
       tags: ["text"]
     tendingTillOptions:
       name: tendingTillOptions
+    tendingUnplantableSeeds:
+      name: tendingUnplantableSeeds
     tendingWaterAllDryBeds:
       name: tendingWaterAllDryBeds
     tendingWaterPlot:
@@ -17927,6 +17941,10 @@ sugarcube-2:
 
         Called at the end of every "trauma" function call.
       name: traumaClamp
+    travelSpeedInfo:
+      name: travelSpeedInfo
+    travelSpeedOptions:
+      name: travelSpeedOptions
     troughicon:
       name: troughicon
     tryOnInit:
@@ -18280,9 +18298,9 @@ sugarcube-2:
       parameters:
         - '|+ "genders"|"breasts"|"penis"|"skincolour"'
       tags: ["refactor"]
-    updatePlants:
+    updateFoodstuff:
       description: |-
-        Verifies `V.plants` has a matching entry for every foodstuff object in `F`. Required after addition of cooking class, as tending objects are no longer optional.
+        Ensures `V.foodstuff` has a matching entry for every key in `setup.foodstuff`, initialising missing entries with `{"amount": 0}`. Also sorts `V.foodstuff` alphabetically by key.
     updatePlayerTraumaState:
       description: |-
         Updates pc's trauma-derived state based on current trauma, including sleep trouble, nightmares, anxiety, flashbacks, panic attacks, and dissociation
