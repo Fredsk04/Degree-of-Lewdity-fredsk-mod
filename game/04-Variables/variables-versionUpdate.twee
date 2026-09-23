@@ -7615,4 +7615,8 @@
 			<<set $plots[_plotLocation] to []>>
 		<</if>>
 	<</for>>
+
+	<<if $collapsedRelationBoxes is undefined>>
+		<<set $collapsedRelationBoxes to []>>
+	<</if>>
 <</widget>>
