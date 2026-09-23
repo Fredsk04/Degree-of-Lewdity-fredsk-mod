@@ -407,6 +407,7 @@ module.exports = {
 		isPossibleLoveInterestVirginity: "readonly",
 		wearingCondom: "readonly",
 		npcHasStrapon: "readonly",
+		rollWeightedRandomFromArray: "readonly",
 	},
 
 	ignorePatterns: [
@@ -495,6 +496,8 @@ module.exports = {
 					"ChildParent",
 					"DonorSpecies",
 					"ChildSpecies",
+					"SpeechLine",
+					"SpeechSpeaker",
 				],
 			},
 		],

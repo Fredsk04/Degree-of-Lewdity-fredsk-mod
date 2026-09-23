@@ -552,6 +552,42 @@ sugarcube-2:
     actorAroused:
       name: actorAroused
       tags: ["unused"]
+    addAmbientSpeechLine:
+      container: true
+      description: |-
+        Adds a line to the current speech pool that is not a prioritized event line (<<addEventSpeechLine>>) or an ongoing action line (<<addSpeechLine>>).
+
+        `<<addAmbientSpeechLine [weight]>>…<</addAmbientSpeechLine>>`
+        - **weight** _optional_: `number` - weight, default 1
+      parameters:
+        - '|+ number'
+    addEventSpeechLine:
+      container: true
+      description: |-
+        Adds a line to the current speech pool of a prioritized event, such as taking virginity. Event's priority can be found in `setup.speechPriority`. Nothing is added when none of the named events fired this turn.
+
+        `<<addEventSpeechLine event... [weight]>>…<</addEventSpeechLine>>`
+        - **event**: `string` - the sex/combat event the line answers
+        - **weight** _optional_: `number` - weight, default 1
+      parameters:
+        - 'string |+ number'
+        - 'string &+ string |+ number'
+        - 'string &+ string &+ string |+ number'
+    addPairedSpeechLine:
+      container: true
+      description: |-
+        Adds a PC line to the current speech pool together with the named NPC's reply to it. If the line plays, the NPC says the reply with `<<sayPairedSpeechLine>>`.
+
+        `<<addPairedSpeechLine>><<pcLine>>the PC's line<<npcLine>>the NPC's reply<</addPairedSpeechLine>>`
+    addSpeechLine:
+      container: true
+      description: |-
+        Adds a line about the ongoing sex act to the current speech pool.
+
+        `<<addSpeechLine [weight]>>…<</addSpeechLine>>`
+        - **weight** _optional_: `number` - weight, default 1
+      parameters:
+        - '|+ number'
     add_bodywriting:
       name: add_bodywriting
     add_link:
@@ -11973,7 +12009,13 @@ sugarcube-2:
     museumtalk:
       name: museumtalk
     namedNpcComments:
-      name: namedNpcComments
+      description: |-
+        Plays the named NPC's speech lines for this turn. NPCs without a speech widget set `_noNameComment`, so generic comments or mouth actions play instead.
+
+        `<<namedNpcComments npc>>`
+        - **npc**: `string` - the NPC's `fullDescription`
+      parameters:
+        - string
     namedNpcEjaculation:
       name: namedNpcEjaculation
     namedNpcReaction:
@@ -11992,11 +12034,9 @@ sugarcube-2:
           - `kissImminent`
           - `kissSkin`
           - `undress`
-        - **detail**: `string` - optional combat-state detail, e.g. which body part
+        - **detail** _optional_: `string` - the body part, for `kissSkin` and `fondle`
       parameters:
-        - number
-        - string
-        - string|null
+        - 'number &+ "choke"|"expose"|"fondle"|"initiative"|"kiss"|"kissDeep"|"kissImminent"|"kissSkin"|"undress" |+ string'
     namedNpcPregnancy:
       name: namedNpcPregnancy
     nDays:
@@ -12561,6 +12601,9 @@ sugarcube-2:
         - **slot**: `number` - The Slot the NPC will be put into (zero based)
       parameters:
         - text |+ number
+    npcLine:
+      description: |-
+        The named NPC's reply, inside `<<addPairedSpeechLine>>`.
     npc_attempt_sex:
       name: npc_attempt_sex
     npc_pillory:
@@ -13716,6 +13759,81 @@ sugarcube-2:
         - '"Wraith" |+ "angry"|"nice"'
         - '"Gwylan" |+ "bad"|"naughty"|"good"|"dear"|"my"|"simple"|"name"'
       tags: ["text"]
+    pcLine:
+      description: |-
+        The PC's line, inside `<<addPairedSpeechLine>>`.
+    pc-line-alex-demand:
+      name: pc-line-alex-demand
+    pc-line-alex-moan:
+      name: pc-line-alex-moan
+    pc-line-alex-plead:
+      name: pc-line-alex-plead
+    pc-line-avery-demand:
+      name: pc-line-avery-demand
+    pc-line-avery-forgive:
+      name: pc-line-avery-forgive
+    pc-line-avery-moan:
+      name: pc-line-avery-moan
+    pc-line-avery-plead:
+      name: pc-line-avery-plead
+    pc-line-blackwolf-demand:
+      name: pc-line-blackwolf-demand
+    pc-line-blackwolf-moan:
+      name: pc-line-blackwolf-moan
+    pc-line-blackwolf-plead:
+      name: pc-line-blackwolf-plead
+    pc-line-eden-demand:
+      name: pc-line-eden-demand
+    pc-line-eden-moan:
+      name: pc-line-eden-moan
+    pc-line-eden-plead:
+      name: pc-line-eden-plead
+    pc-line-greathawk-demand:
+      name: pc-line-greathawk-demand
+    pc-line-greathawk-moan:
+      name: pc-line-greathawk-moan
+    pc-line-greathawk-plead:
+      name: pc-line-greathawk-plead
+    pc-line-gwylan-demand:
+      name: pc-line-gwylan-demand
+    pc-line-gwylan-moan:
+      name: pc-line-gwylan-moan
+    pc-line-gwylan-plead:
+      name: pc-line-gwylan-plead
+    pc-line-kylar-demand:
+      name: pc-line-kylar-demand
+    pc-line-kylar-moan:
+      name: pc-line-kylar-moan
+    pc-line-kylar-plead:
+      name: pc-line-kylar-plead
+    pc-line-robin-demand:
+      name: pc-line-robin-demand
+    pc-line-robin-moan:
+      name: pc-line-robin-moan
+    pc-line-robin-plead:
+      name: pc-line-robin-plead
+    pc-line-sydney-demand:
+      name: pc-line-sydney-demand
+    pc-line-sydney-moan:
+      name: pc-line-sydney-moan
+    pc-line-sydney-plead:
+      name: pc-line-sydney-plead
+    pc-line-whitney-demand:
+      name: pc-line-whitney-demand
+    pc-line-whitney-forgive:
+      name: pc-line-whitney-forgive
+    pc-line-whitney-moan:
+      name: pc-line-whitney-moan
+    pc-line-whitney-mock:
+      description: |-
+        Whitney's variants of the PC's mock line, added to the "pc" speech pool.
+
+        `<<pc-line-whitney-mock mockAction>>`
+        - **mockAction**: `string` - the insecurity the PC mocked, from `$mockaction`
+      parameters:
+        - '"penis"|"vagina"|"weak"|"looks"|"skill"|"ethics"'
+    pc-line-whitney-plead:
+      name: pc-line-whitney-plead
     pcPetname:
       description: |-
         Print's capitalised prose of named NPC's pet name for pc's
@@ -16521,10 +16639,53 @@ sugarcube-2:
       name: specialClothesUpdate
     specialClothingFeatUI:
       name: specialClothingFeatUI
+    speech-alex:
+      name: speech-alex
+    speech-avery:
+      name: speech-avery
+    speech-bailey:
+      name: speech-bailey
+    speech-eden:
+      name: speech-eden
     speech-gwylan:
       name: speech-gwylan
+    speech-harper:
+      name: speech-harper
+    speech-kylar:
+      name: speech-kylar
+    speech-leighton:
+      name: speech-leighton
+    speech-morgan:
+      name: speech-morgan
+    speech-robin:
+      name: speech-robin
     speech-sydney:
       name: speech-sydney
+    speech-whitney:
+      name: speech-whitney
+    speech-zephyr:
+      name: speech-zephyr
+    sayPairedSpeechLine:
+      description: |-
+        Says the named NPC's reply to the PC line played this turn, if that line had one. Prints nothing otherwise.
+    speechPool:
+      description: |-
+        Starts the speaker's pool of speech lines for this turn. Fill it with `<<addSpeechLine>>`, `<<addEventSpeechLine>>` and `<<addAmbientSpeechLine>>`. Say a line with `<<speechSay>>`.
+
+        `<<speechPool speaker>>`
+        - **speaker**: `string` - whose lines the pool holds
+          - `"pc"`: the player's lines
+          - %namedNPCDesc%
+      parameters:
+        - '%namedNPC%|"pc"'
+    speechSay:
+      description: |-
+        Says a line from the current speech lines pool, remembering and skipping lines that the speaker has already said this combat. Prints nothing when the pool is empty.
+    speechSayOrPass:
+      description: |-
+        Says a line from the current speech pool, or passes to `_noNameComment`, meaning a 60% chance of an ambient line or a 40% chance of a mouth action.
+
+        `<<speechSayOrPass>>`
     speechWraith:
       description: |-
         Prints up to two relevant wraith lines
